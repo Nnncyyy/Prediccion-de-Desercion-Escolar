@@ -1,12 +1,12 @@
 /* Estilos locales: no se requieren servicios de tipografías ni imágenes externas. */
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: #203747;
+  color: #47527b;
   background: #f4f7f9;
   font-synthesis: none;
   font-weight: 400;
   line-height: 1.5;
-  --ink: #143749;
+  --ink: #e8f2f7;
   --teal: #127f85;
   --border: #e1e8ec;
   --muted: #607786;
@@ -109,7 +109,7 @@ a {
   position: sticky;
   top: 0;
   height: 100vh;
-  color: #d8e4e9;
+  color: #31373a;
   display: flex;
   flex-direction: column;
 }
@@ -134,7 +134,7 @@ a {
 .brand strong {
   font-size: 22px;
   letter-spacing: 1px;
-  color: #fff;
+  color: #daba1f;
 }
 .brand span {
   display: block;
@@ -170,11 +170,11 @@ a {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #c4d8e0;
+  color: #282929;
   font-size: 13px;
 }
 .sidebar nav button:hover {
-  background: #204858;
+  background: #112f3b;
 }
 .sidebar nav button.active {
   color: white;
@@ -183,7 +183,7 @@ a {
 }
 .session {
   margin-top: auto;
-  border-top: 1px solid #315364;
+  border-top: 1px solid #114b68;
   padding-top: 20px;
   display: flex;
   align-items: center;
@@ -194,7 +194,7 @@ a {
   width: 33px;
   height: 33px;
   border-radius: 50%;
-  background: #456a79;
+  background: #193c49;
   color: #fff;
   display: grid;
   place-items: center;
@@ -213,7 +213,7 @@ a {
   text-overflow: ellipsis;
 }
 .session small {
-  color: #b8cbd3;
+  color: #21282b;
   font-size: 10px;
 }
 .session .icon-button,
