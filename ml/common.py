@@ -1,4 +1,4 @@
-"""INT_03 · utilidades compartidas de ML_01 y ML_02, sin fuga de información."""
+
 from __future__ import annotations
 
 import argparse

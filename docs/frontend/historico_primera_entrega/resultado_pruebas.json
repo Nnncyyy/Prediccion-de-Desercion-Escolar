@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Login rechaza credenciales incorrectas",
+    "status": "PASS"
+  },
+  {
+    "name": "Login real y dashboard vacío",
+    "status": "PASS"
+  },
+  {
+    "name": "Alta de alumno con persistencia real",
+    "status": "PASS"
+  },
+  {
+    "name": "Matrícula duplicada muestra 409 sin duplicar",
+    "status": "PASS"
+  },
+  {
+    "name": "Extensiones ausentes quedan deshabilitadas",
+    "status": "PASS"
+  },
+  {
+    "name": "Alumno sin notas se muestra sin datos",
+    "status": "PASS"
+  },
+  {
+    "name": "Alta de materia e inscripción con calificación",
+    "status": "PASS"
+  },
+  {
+    "name": "Inscripción duplicada muestra conflicto",
+    "status": "PASS"
+  },
+  {
+    "name": "Cambio rápido de alumno limpia el expediente anterior",
+    "status": "PASS"
+  },
+  {
+    "name": "Dashboard usa alertas reales y filtros",
+    "status": "PASS"
+  },
+  {
+    "name": "Predicción vacía muestra validación de 34 variables",
+    "status": "PASS"
+  },
+  {
+    "name": "Inferencia real del modelo y probabilidad por clase",
+    "status": "PASS"
+  },
+  {
+    "name": "Editar variables invalida resultado anterior",
+    "status": "PASS"
+  },
+  {
+    "name": "503 modelo no disponible produce error visible",
+    "status": "PASS"
+  },
+  {
+    "name": "Filtros y descarga CSV de datos del servidor",
+    "status": "PASS"
+  },
+  {
+    "name": "CSV escapa comillas y evita fórmulas",
+    "status": "PASS"
+  },
+  {
+    "name": "Estilos de impresión generan PDF",
+    "status": "PASS"
+  },
+  {
+    "name": "401 durante una sesión devuelve al login",
+    "status": "PASS"
+  },
+  {
+    "name": "Vista móvil no desborda horizontalmente",
+    "status": "PASS"
+  },
+  {
+    "name": "Sin errores de ejecución en React",
+    "status": "PASS"
+  }
+]
