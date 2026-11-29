@@ -466,9 +466,9 @@ input::placeholder {
   background: #edf5f6;
 }
 .icon-button {
-  background: transparent;
+  background: #1a3e44;
   border: 0;
-  color: #557987;
+  color: #000000;
   display: inline-flex;
   align-items: center;
   justify-content: center;
