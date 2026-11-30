@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from app import seed
 from app.config import Settings, settings
 from app.database import Base
-from app.models import Student, User
+from app.models import AuditLog, FollowUp, Period, Student, User
 from app.security import verify_password
 from app.services.risk import academic_alert
 from scripts.generar_env import generar_env
@@ -75,6 +75,20 @@ def test_pt13_seed_idempotente(tmp_path, monkeypatch, capsys, trained_model):
         clave = re.search(r'SEED_PASSWORD=(\S+)', primera_salida)[1]
         assert primera_salida.count(clave) == 1
         primero = conteos()
+        # Simula los textos que dejaba una ejecución de la versión anterior.
+        with Session(motor) as db, db.begin():
+            nombres = {settings.admin_email: 'Administrador',
+                       **{correo: nombre for correo, nombre, _ in seed.CUENTAS}}
+            for usuario in db.scalars(select(User)):
+                assert usuario.full_name == nombres[usuario.email]
+                usuario.full_name = f'{usuario.full_name} · {seed.MARCA}'
+            for periodo in db.scalars(select(Period)):
+                assert periodo.name == f'Periodo {periodo.code}'
+                periodo.name = f'{periodo.code} · {seed.MARCA}'
+            nota_demo = 'Revisión de hábitos de estudio y carga académica.'
+            for seguimiento in db.scalars(select(FollowUp)):
+                assert seguimiento.note == nota_demo
+                seguimiento.note = f'{seed.MARCA} · {seguimiento.note}'
         seed.sembrar()
         assert clave not in capsys.readouterr().out
         assert conteos() == primero == {
@@ -82,6 +96,10 @@ def test_pt13_seed_idempotente(tmp_path, monkeypatch, capsys, trained_model):
             'enrollments': 160, 'followups': 20, 'prediction_logs': 15, 'audit_logs': 15,
         }
         with Session(motor) as db:
+            assert {u.email: u.full_name for u in db.scalars(select(User))} == nombres
+            assert all(p.name == f'Periodo {p.code}' for p in db.scalars(select(Period)))
+            assert set(db.scalars(select(FollowUp.note))) == {nota_demo}
+            assert all(a.detail['origen'] == seed.MARCA for a in db.scalars(select(AuditLog)))
             tutor = db.scalar(select(User).filter_by(email='tutor1@sipde.local'))
             assert verify_password(clave, tutor.password_hash)
             assert {academic_alert(alumno, [i.grade for i in alumno.enrollments])['level']

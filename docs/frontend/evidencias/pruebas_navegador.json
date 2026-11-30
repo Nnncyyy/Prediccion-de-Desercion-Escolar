@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Login real y carga de más de 100 alumnos",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Directorio paginado usa total y cambia de página",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Alta de alumno con carrera normalizada",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Edición de alumno persiste",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Asignación de tutor funciona",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Baja lógica y reactivación conservan alumno",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Validación e importación CSV atómicas",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Selector incluye alumnos posteriores a la página 100",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Registro de inscripción y alerta real",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Edición de calificación y respuesta 204 al eliminar",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Seguimiento académico se guarda",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Formulario lee 28 variables del servidor",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Entradas faltantes no ejecutan inferencia",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Inferencia real de dos clases queda vinculada al alumno",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Cambio de alumno limpia resultado y entradas",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Reporte utiliza API y descarga filtros actuales",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Historial ML exporta CSV desde el servidor",
+    "status": "APROBADA"
+  },
+  {
+    "name": "PDF omite navegación y sección de exportación ML",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Administrador crea catálogo y usuario",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Móvil sin desbordamiento de página",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Operador accede a captura y no a IA ni reportes",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Tutor solo ve alumnos asignados y no captura administrativa",
+    "status": "APROBADA"
+  },
+  {
+    "name": "Sin errores de ejecución en React",
+    "status": "APROBADA"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "id": "PT_11",
+  "fecha_utc": "2026-11-26T06:31:35.799731+00:00",
+  "entorno": {
+    "python": "3.12.14",
+    "sistema": "Linux",
+    "arquitectura": "x86_64",
+    "sqlite": "3.53.1",
+    "modelo": "1.0.0-pruebas"
+  },
+  "carga": {
+    "alumnos": 200,
+    "inscripciones": 1000,
+    "hilos": 10,
+    "peticiones_por_ruta": 100,
+    "calentamiento_por_ruta": 1,
+    "limit_students": 200
+  },
+  "p95_limite_s_exclusivo": 1.0,
+  "metodo_p95": "rango más próximo (ceil(0.95 × n))",
+  "resultados": {
+    "GET /api/students": {
+      "peticiones": 100,
+      "respuestas_por_codigo": {
+        "200": 100
+      },
+      "p50_s": 0.42735855649993937,
+      "p95_s": 0.6503625650000231,
+      "max_s": 0.6945886129999508,
+      "peticiones_por_s": 22.754665289813843,
+      "duracion_lote_s": 4.394703184000036,
+      "codigo_calentamiento": 200
+    },
+    "GET /api/dashboard": {
+      "peticiones": 100,
+      "respuestas_por_codigo": {
+        "200": 100
+      },
+      "p50_s": 1.0256917670001258,
+      "p95_s": 1.2226400609999928,
+      "max_s": 1.300056442000141,
+      "peticiones_por_s": 9.761710353003943,
+      "duracion_lote_s": 10.24410645099988,
+      "codigo_calentamiento": 200
+    },
+    "POST /api/ml/predict": {
+      "peticiones": 100,
+      "respuestas_por_codigo": {
+        "200": 100
+      },
+      "p50_s": 0.10536766150005406,
+      "p95_s": 0.42253177699990374,
+      "max_s": 0.95076200099993,
+      "peticiones_por_s": 65.23157314467927,
+      "duracion_lote_s": 1.5329999749999388,
+      "codigo_calentamiento": 200
+    }
+  }
+}
