@@ -66,12 +66,14 @@ def cargar_cuentas(db: Session) -> tuple[User, list[User], str | None, list[str]
     admin = db.scalar(select(User).filter_by(email=settings.admin_email))
     if admin is None:
         admin = User(
-            email=settings.admin_email, full_name=f'Administrador · {MARCA}',
+            email=settings.admin_email, full_name='Administrador',
             role='admin', active=True, password_hash=hash_password(settings.admin_password),
         )
         db.add(admin)
     if admin.role != 'admin' or not admin.active:
         raise ValueError('La cuenta indicada por ADMIN_EMAIL debe ser una administradora activa.')
+    if admin.full_name == f'Administrador · {MARCA}':
+        admin.full_name = 'Administrador'
 
     clave = os.getenv('SEED_PASSWORD', dotenv_values(BACKEND / '.env').get('SEED_PASSWORD'))
     nuevas = []
@@ -81,13 +83,15 @@ def cargar_cuentas(db: Session) -> tuple[User, list[User], str | None, list[str]
         if usuario is None:
             clave = clave or secrets.token_urlsafe(24)
             usuario = User(
-                email=correo, full_name=f'{nombre} · {MARCA}', role=rol,
+                email=correo, full_name=nombre, role=rol,
                 password_hash=hash_password(clave),
             )
             db.add(usuario)
             nuevas.append(correo)
         if usuario.role != rol:
             raise ValueError(f'La cuenta {correo} tiene un rol distinto al previsto para la demostración.')
+        if usuario.full_name == f'{nombre} · {MARCA}':
+            usuario.full_name = nombre
         if rol == 'tutor':
             tutores.append(usuario)
     db.flush()
@@ -101,10 +105,14 @@ def cargar_catalogos(db: Session) -> tuple[list[Career], list[Period], list[Subj
         for semestre, inicio, fin in ((1, date(anio, 2, 1), date(anio, 6, 30)),
                                        (2, date(anio, 8, 1), date(anio, 12, 15))):
             clave = f'{anio}-{semestre}'
-            periodos.append(obtener_o_crear(
-                db, Period, {'code': clave}, name=f'{clave} · {MARCA}',
+            nombre = f'Periodo {clave}'
+            periodo = obtener_o_crear(
+                db, Period, {'code': clave}, name=nombre,
                 start_date=inicio, end_date=fin, active=clave == '2026-2',
-            ))
+            )
+            if periodo.name == f'{clave} · {MARCA}':
+                periodo.name = nombre
+            periodos.append(periodo)
     materias = [
         obtener_o_crear(db, Subject, {'code': f'DEMO-{clave}'}, name=nombre)
         for clave, nombre in MATERIAS
@@ -146,11 +154,16 @@ def cargar_alumnos(db: Session, carreras: list[Career], periodos: list[Period],
                 period_id=periodo.id, grade=nota,
             )
         if indice % 4 in (1, 2):
-            obtener_o_crear(
-                db, FollowUp, {'student_id': alumno.id, 'date': date(2026, 9, 15),
-                               'note': f'{MARCA} · Revisión de hábitos de estudio y carga académica.'},
-                tutor_id=tutor.id, agreement='Preparar un horario de estudio y revisarlo en dos semanas.',
-            )
+            nota = 'Revisión de hábitos de estudio y carga académica.'
+            claves = {'student_id': alumno.id, 'date': date(2026, 9, 15)}
+            seguimiento = db.scalar(select(FollowUp).filter_by(**claves, note=f'{MARCA} · {nota}'))
+            if seguimiento is None:
+                obtener_o_crear(
+                    db, FollowUp, {**claves, 'note': nota}, tutor_id=tutor.id,
+                    agreement='Preparar un horario de estudio y revisarlo en dos semanas.',
+                )
+            else:
+                seguimiento.note = nota
     return alumnos
 
 

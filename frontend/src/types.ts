@@ -175,6 +175,7 @@ export type Section =
   | "academics"
   | "prediction"
   | "reports"
+  | "admin"
   | "settings";
 export type Session = {
   token: string;

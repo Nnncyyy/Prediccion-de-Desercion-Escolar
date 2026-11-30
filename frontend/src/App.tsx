@@ -9,11 +9,16 @@ import { StudentsPage } from "./pages/StudentsPage";
 import { AcademicsPage } from "./pages/AcademicsPage";
 import { PredictionPage } from "./pages/PredictionPage";
 import { ReportsPage } from "./pages/ReportsPage";
+import { AdminPage } from "./pages/AdminPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { usePermissions } from "./hooks/usePermissions";
 import type { Section } from "./types";
 function Workspace() {
-  const [section, setSection] = useState<Section>("dashboard");
+  const [requestedSection, setSection] = useState<Section>("dashboard");
   const [selected, setSelected] = useState(0);
+  const { admin } = usePermissions();
+  const section =
+    requestedSection === "admin" && !admin ? "settings" : requestedSection;
   const { loading, error, refresh, version } = useData();
   const openStudent = (id: number) => {
     setSelected(id);
@@ -21,7 +26,7 @@ function Workspace() {
   };
   return (
     <Layout section={section} onNavigate={setSection}>
-      {error && (
+      {section !== "settings" && error && (
         <Notice kind="error">
           {error}{" "}
           <button onClick={() => void refresh().catch(() => undefined)}>
@@ -29,7 +34,9 @@ function Workspace() {
           </button>
         </Notice>
       )}
-      {loading && version === 0 ? (
+      {section === "settings" ? (
+        <SettingsPage />
+      ) : loading && version === 0 ? (
         <Loading />
       ) : error ? null : (
         <>
@@ -44,7 +51,7 @@ function Workspace() {
             <PredictionPage selected={selected} setSelected={setSelected} />
           )}
           {section === "reports" && <ReportsPage />}
-          {section === "settings" && <SettingsPage />}
+          {section === "admin" && <AdminPage />}
         </>
       )}
     </Layout>

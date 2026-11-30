@@ -32,7 +32,7 @@ Selecciona un alumno, revisa su alerta y captura las variables que solicita el e
 
 ## CSV y reportes
 
-Solo un administrador puede importar. Descarga la plantilla, selecciona el CSV, valida y revisa errores antes de confirmar la importación. Si hay errores no se aplica el lote.
+El administrador puede importar estudiantes e inscripciones desde **Administración**. Descarga la plantilla correspondiente, selecciona el CSV y revisa el resultado de la validación antes de confirmar la importación. Si hay errores, corrige el archivo y vuelve a validarlo.
 
 Administrador y tutor pueden consultar reportes de su alcance. El CSV académico coincide con los filtros de la tabla. Para PDF utiliza el cuadro de impresión. La exportación de historial ML tiene sus propios filtros de alumno y fechas y se genera en el servidor.
 
@@ -40,9 +40,11 @@ Administrador y tutor pueden consultar reportes de su alcance. El CSV académico
 
 ## Mi sesión y administración
 
-Mi sesión permite cambiar contraseña y cerrar sesión. El administrador encuentra ahí usuarios, roles, catálogos y bitácora. Se protege su propia cuenta frente a desactivación o cambio de rol desde esos controles. El servidor valida también las restricciones.
+**Mi sesión** muestra el nombre, correo y rol de la cuenta y permite cambiar la contraseña y cerrar sesión. Está disponible para administrador, operador y tutor.
 
-**Figura 7.** Administración de usuarios, catálogos y actividad. `capturas/08_administracion.png`.
+**Administración (MOD_06)** aparece solo para el administrador. Ahí puede gestionar usuarios, roles y catálogos, importar CSV y consultar la bitácora de actividad. Los controles de usuarios y el servidor protegen su propia cuenta frente a la desactivación o el cambio de rol.
+
+**Figura 7.** Controles de usuarios, catálogos y actividad en la versión anterior de la interfaz. `capturas/08_administracion.png`.
 
 ## Móvil
 
@@ -52,4 +54,4 @@ Abre el menú con el icono superior. Las tablas se pueden desplazar horizontalme
 
 ## Aportación al capítulo 6
 
-Nancy documenta componentes, vistas, validación, cliente API, permisos visuales, formulario dinámico, paginación, reportes y evidencias. Carlos documenta servicios, persistencia, reglas y modelo. Ambos relacionan resultados con requisitos y guiones de prueba, distinguiendo datos ficticios de ejemplos originales del dataset.
+INT_04 (frontend) documenta componentes, vistas, validación, cliente API, permisos visuales, formulario dinámico, paginación, reportes y evidencias. INT_02 (backend) documenta servicios, persistencia, reglas y la integración del modelo. Ambas áreas relacionan resultados con requisitos y guiones de prueba e identifican el origen de los datos usados.

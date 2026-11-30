@@ -322,8 +322,8 @@ export function PredictionPage({
             </p>
             <Notice>
               Los datos académicos no se convierten automáticamente a variables
-              del dataset. Captura entradas con el origen y las escalas que
-              documentó Carlos.
+              del conjunto de datos. Captura las entradas según el origen y
+              las escalas del diccionario de variables del modelo.
             </Notice>
             <label className="check">
               <input
@@ -382,10 +382,9 @@ export function PredictionPage({
             </div>
             {sample && (
               <Notice>
-                Este ejemplo es una fila real de test del dataset portugués
-                incluido por Carlos. No describe al alumno seleccionado. Si lo
-                vinculas a un alumno ficticio, úsalo únicamente como
-                demostración técnica.
+                Este ejemplo proviene del conjunto de prueba del modelo.
+                No describe al alumno seleccionado. Si lo vinculas a un alumno
+                ficticio, úsalo únicamente como demostración técnica.
               </Notice>
             )}
             <form className="ml-form" noValidate onSubmit={submit}>

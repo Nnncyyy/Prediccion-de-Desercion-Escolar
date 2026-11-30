@@ -4,7 +4,6 @@ import { useData } from "../context/DataContext";
 import { usePermissions } from "../hooks/usePermissions";
 import { messageOf } from "../api/client";
 import { Empty, Loading, Notice, Panel } from "../components/UI";
-import { ImportPanel } from "../components/ImportPanel";
 import type { Student, StudentInput, StudentStatus, User } from "../types";
 
 const initial: StudentInput = {
@@ -500,7 +499,6 @@ export function StudentsPage({
           </button>
         </div>
       </Panel>
-      {admin && <ImportPanel kind="students" />}
     </>
   );
 }

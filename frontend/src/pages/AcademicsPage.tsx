@@ -10,7 +10,6 @@ import {
   Panel,
   StudentSelect,
 } from "../components/UI";
-import { ImportPanel } from "../components/ImportPanel";
 import type { AcademicAlert, Enrollment, FollowUp } from "../types";
 export function AcademicsPage({
   selected,
@@ -491,7 +490,6 @@ export function AcademicsPage({
           </Panel>
         </>
       )}
-      {admin && <ImportPanel kind="enrollments" />}
     </>
   );
 }
