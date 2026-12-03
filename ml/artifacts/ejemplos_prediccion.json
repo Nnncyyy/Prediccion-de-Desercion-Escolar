@@ -43,10 +43,10 @@
       "clase_objetivo": "Dropout",
       "clase_predicha": "No_Dropout",
       "probabilidades": {
-        "Dropout": 0.4051158285241018,
-        "No_Dropout": 0.5948841714758982
+        "Dropout": 0.4051158285182902,
+        "No_Dropout": 0.5948841714817098
       },
-      "probabilidad_desercion": 0.4051158285241018
+      "probabilidad_desercion": 0.4051158285182902
     },
     {
       "id": "ACE_03_Enrolled",
@@ -85,10 +85,10 @@
       "clase_objetivo": "No_Dropout",
       "clase_predicha": "No_Dropout",
       "probabilidades": {
-        "Dropout": 0.03479488936488373,
-        "No_Dropout": 0.9652051106351163
+        "Dropout": 0.03479488936417707,
+        "No_Dropout": 0.9652051106358229
       },
-      "probabilidad_desercion": 0.03479488936488373
+      "probabilidad_desercion": 0.03479488936417707
     },
     {
       "id": "ACE_03_Graduate",
@@ -127,10 +127,10 @@
       "clase_objetivo": "No_Dropout",
       "clase_predicha": "No_Dropout",
       "probabilidades": {
-        "Dropout": 0.03360214446888243,
-        "No_Dropout": 0.9663978555311176
+        "Dropout": 0.03360214446870591,
+        "No_Dropout": 0.9663978555312941
       },
-      "probabilidad_desercion": 0.03360214446888243
+      "probabilidad_desercion": 0.03360214446870591
     }
   ]
 }

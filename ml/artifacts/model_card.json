@@ -45,7 +45,7 @@
     "precision_dropout": 0.7508532423208191,
     "f1_dropout": 0.7625649913344887,
     "roc_auc": 0.9092592158608891,
-    "brier_dropout": 0.10955127387947178,
+    "brier_dropout": 0.10955127387938715,
     "confusion_matrix": [
       [
         220,
@@ -89,7 +89,7 @@
       }
     }
   },
-  "trained_at": "2026-11-29T02:56:48.868489+00:00",
+  "trained_at": "2026-11-03T03:06:23.769019+00:00",
   "dataset_sha256": "6bcfb6b3c826c4b8b9c7a99c063762748f6f462e24aabd26719ec2e55fed6135",
   "dataset_path": "ml/data/dataset.csv",
   "sklearn_version": "1.9.1",

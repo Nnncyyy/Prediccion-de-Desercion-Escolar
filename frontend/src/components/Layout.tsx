@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   LogOut,
   Settings,
+  ShieldCheck,
   Menu,
   X,
 } from "lucide-react";
@@ -19,6 +20,7 @@ const nav = [
   { id: "academics", label: "Historial académico", Icon: BookOpen },
   { id: "prediction", label: "Predicción y alertas", Icon: BrainCircuit },
   { id: "reports", label: "Reportes", Icon: ChartNoAxesCombined },
+  { id: "admin", label: "Administración", Icon: ShieldCheck },
   { id: "settings", label: "Mi sesión", Icon: Settings },
 ] as const;
 export function Layout({
@@ -35,7 +37,8 @@ export function Layout({
   const visibleNav = nav.filter(
     (x) =>
       (x.id !== "prediction" || permissions.canPredict) &&
-      (x.id !== "reports" || permissions.canReport),
+      (x.id !== "reports" || permissions.canReport) &&
+      (x.id !== "admin" || permissions.admin),
   );
   const [open, setOpen] = useState(false);
   return (
