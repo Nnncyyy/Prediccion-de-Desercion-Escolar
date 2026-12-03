@@ -1,0 +1,31 @@
+{
+  "batch_id": "SIPDE-SIM-20261203-v1",
+  "synthetic": true,
+  "counts": {
+    "students": 60,
+    "careers": 3,
+    "subjects": 12,
+    "periods": 2,
+    "enrollments": 420,
+    "evaluated": 351,
+    "pending": 69,
+    "status": {
+      "activo": 48,
+      "baja_temporal": 6,
+      "baja_definitiva": 3,
+      "egresado": 3
+    },
+    "alerts_all": {
+      "alta": 15,
+      "media": 15,
+      "baja": 15,
+      "sin_datos": 15
+    },
+    "alerts_active": {
+      "alta": 12,
+      "media": 12,
+      "baja": 12,
+      "sin_datos": 12
+    }
+  }
+}
