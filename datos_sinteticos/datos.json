@@ -1,0 +1,3960 @@
+{
+  "batch_id": "SIPDE-SIM-20261203-v1",
+  "source_commit": "09a382f2302c072c5f3b1768e23c78e204381e8f",
+  "seed": 20261203,
+  "prefix": "SIM-ISI-20261203-",
+  "notice": "Datos totalmente ficticios de demostración. No son registros oficiales de IPN/ESCOM.",
+  "careers": [
+    {
+      "code": "SIMISI-IIA",
+      "name": "[SIM] Ingeniería en Inteligencia Artificial",
+      "active": true
+    },
+    {
+      "code": "SIMISI-ISC",
+      "name": "[SIM] Ingeniería en Sistemas Computacionales",
+      "active": true
+    },
+    {
+      "code": "SIMISI-LCD",
+      "name": "[SIM] Licenciatura en Ciencia de Datos",
+      "active": true
+    }
+  ],
+  "periods": [
+    {
+      "code": "SIM-2026-1",
+      "name": "[SIM] Periodo de práctica 2026-1",
+      "start_date": "2026-01-19",
+      "end_date": "2026-06-30",
+      "active": true
+    },
+    {
+      "code": "SIM-2026-2",
+      "name": "[SIM] Periodo de práctica 2026-2",
+      "start_date": "2026-07-27",
+      "end_date": "2026-12-18",
+      "active": true
+    }
+  ],
+  "subjects": [
+    {
+      "code": "SIMISI-M01",
+      "name": "[SIM] Fundamentos de programación",
+      "credits": 6,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M02",
+      "name": "[SIM] Matemáticas para cómputo",
+      "credits": 6,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M03",
+      "name": "[SIM] Lógica computacional",
+      "credits": 4,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M04",
+      "name": "[SIM] Comunicación técnica",
+      "credits": 4,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M05",
+      "name": "[SIM] Estructuras de datos",
+      "credits": 6,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M06",
+      "name": "[SIM] Probabilidad aplicada",
+      "credits": 6,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M07",
+      "name": "[SIM] Fundamentos de bases de datos",
+      "credits": 4,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M08",
+      "name": "[SIM] Modelado computacional",
+      "credits": 4,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M09",
+      "name": "[SIM] Introducción a IA",
+      "credits": 6,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M10",
+      "name": "[SIM] Análisis exploratorio",
+      "credits": 6,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M11",
+      "name": "[SIM] Redes y servicios",
+      "credits": 4,
+      "active": true
+    },
+    {
+      "code": "SIMISI-M12",
+      "name": "[SIM] Proyecto de software",
+      "credits": 4,
+      "active": true
+    }
+  ],
+  "students": [
+    {
+      "enrollment_number": "SIM-ISI-20261203-001",
+      "full_name": "[SIMULADO] Ana Robles Cortés",
+      "semester": 2,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "si",
+      "work_hours_weekly": 10,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-002",
+      "full_name": "[SIMULADO] Luis Robles Acosta",
+      "semester": 3,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-003",
+      "full_name": "[SIMULADO] Mariana Robles Herrera",
+      "semester": 4,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "si",
+      "work_hours_weekly": 20,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-004",
+      "full_name": "[SIMULADO] Diego Robles Vega",
+      "semester": 5,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-005",
+      "full_name": "[SIMULADO] Valeria Robles Pineda",
+      "semester": 6,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "si",
+      "work_hours_weekly": 30,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-006",
+      "full_name": "[SIMULADO] Mateo Robles Robles",
+      "semester": 2,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-007",
+      "full_name": "[SIMULADO] Sofía Robles Navarro",
+      "semester": 3,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "si",
+      "work_hours_weekly": 40,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-008",
+      "full_name": "[SIMULADO] Daniel Robles Delgado",
+      "semester": 4,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-009",
+      "full_name": "[SIMULADO] Camila Robles Méndez",
+      "semester": 5,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "si",
+      "work_hours_weekly": 10,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-010",
+      "full_name": "[SIMULADO] Andrés Robles Luna",
+      "semester": 6,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-011",
+      "full_name": "[SIMULADO] Lucía Robles Castro",
+      "semester": 2,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "si",
+      "work_hours_weekly": 20,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-012",
+      "full_name": "[SIMULADO] Emiliano Robles Salgado",
+      "semester": 3,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-013",
+      "full_name": "[SIMULADO] Renata Robles Campos",
+      "semester": 4,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "si",
+      "work_hours_weekly": 30,
+      "status": "baja_temporal",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-014",
+      "full_name": "[SIMULADO] Pablo Robles Ortega",
+      "semester": 5,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "baja_temporal",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-015",
+      "full_name": "[SIMULADO] Elena Robles Fuentes",
+      "semester": 6,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "si",
+      "work_hours_weekly": 40,
+      "status": "baja_temporal",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-016",
+      "full_name": "[SIMULADO] Javier Robles Serrano",
+      "semester": 2,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-017",
+      "full_name": "[SIMULADO] Paula Robles Soto",
+      "semester": 3,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "si",
+      "work_hours_weekly": 10,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-018",
+      "full_name": "[SIMULADO] Gabriel Robles Ríos",
+      "semester": 4,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-019",
+      "full_name": "[SIMULADO] Natalia Robles Molina",
+      "semester": 5,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "si",
+      "work_hours_weekly": 20,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-020",
+      "full_name": "[SIMULADO] Iván Robles Flores",
+      "semester": 6,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-021",
+      "full_name": "[SIMULADO] Ana Méndez Cortés",
+      "semester": 2,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "si",
+      "work_hours_weekly": 30,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-022",
+      "full_name": "[SIMULADO] Luis Méndez Acosta",
+      "semester": 3,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-023",
+      "full_name": "[SIMULADO] Mariana Méndez Herrera",
+      "semester": 4,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "si",
+      "work_hours_weekly": 40,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-024",
+      "full_name": "[SIMULADO] Diego Méndez Vega",
+      "semester": 5,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-025",
+      "full_name": "[SIMULADO] Valeria Méndez Pineda",
+      "semester": 6,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "si",
+      "work_hours_weekly": 10,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-026",
+      "full_name": "[SIMULADO] Mateo Méndez Robles",
+      "semester": 2,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-027",
+      "full_name": "[SIMULADO] Sofía Méndez Navarro",
+      "semester": 3,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "si",
+      "work_hours_weekly": 20,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-028",
+      "full_name": "[SIMULADO] Daniel Méndez Delgado",
+      "semester": 4,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "baja_definitiva",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-029",
+      "full_name": "[SIMULADO] Camila Méndez Méndez",
+      "semester": 5,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "si",
+      "work_hours_weekly": 30,
+      "status": "baja_definitiva",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-030",
+      "full_name": "[SIMULADO] Andrés Méndez Luna",
+      "semester": 6,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "baja_definitiva",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-031",
+      "full_name": "[SIMULADO] Lucía Méndez Castro",
+      "semester": 2,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "si",
+      "work_hours_weekly": 40,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-032",
+      "full_name": "[SIMULADO] Emiliano Méndez Salgado",
+      "semester": 3,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-033",
+      "full_name": "[SIMULADO] Renata Méndez Campos",
+      "semester": 4,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "si",
+      "work_hours_weekly": 10,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-034",
+      "full_name": "[SIMULADO] Pablo Méndez Ortega",
+      "semester": 5,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-035",
+      "full_name": "[SIMULADO] Elena Méndez Fuentes",
+      "semester": 6,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "si",
+      "work_hours_weekly": 20,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-036",
+      "full_name": "[SIMULADO] Javier Méndez Serrano",
+      "semester": 2,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-037",
+      "full_name": "[SIMULADO] Paula Méndez Soto",
+      "semester": 3,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "si",
+      "work_hours_weekly": 30,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-038",
+      "full_name": "[SIMULADO] Gabriel Méndez Ríos",
+      "semester": 4,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-039",
+      "full_name": "[SIMULADO] Natalia Méndez Molina",
+      "semester": 5,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "si",
+      "work_hours_weekly": 40,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-040",
+      "full_name": "[SIMULADO] Iván Méndez Flores",
+      "semester": 6,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-041",
+      "full_name": "[SIMULADO] Ana Salgado Cortés",
+      "semester": 2,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "si",
+      "work_hours_weekly": 10,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-042",
+      "full_name": "[SIMULADO] Luis Salgado Acosta",
+      "semester": 3,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-043",
+      "full_name": "[SIMULADO] Mariana Salgado Herrera",
+      "semester": 8,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "si",
+      "work_hours_weekly": 20,
+      "status": "egresado",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-044",
+      "full_name": "[SIMULADO] Diego Salgado Vega",
+      "semester": 8,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "egresado",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-045",
+      "full_name": "[SIMULADO] Valeria Salgado Pineda",
+      "semester": 8,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "si",
+      "work_hours_weekly": 30,
+      "status": "egresado",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-046",
+      "full_name": "[SIMULADO] Mateo Salgado Robles",
+      "semester": 1,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-047",
+      "full_name": "[SIMULADO] Sofía Salgado Navarro",
+      "semester": 1,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "si",
+      "work_hours_weekly": 40,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-048",
+      "full_name": "[SIMULADO] Daniel Salgado Delgado",
+      "semester": 1,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-049",
+      "full_name": "[SIMULADO] Camila Salgado Méndez",
+      "semester": 1,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "si",
+      "work_hours_weekly": 10,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-050",
+      "full_name": "[SIMULADO] Andrés Salgado Luna",
+      "semester": 1,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-051",
+      "full_name": "[SIMULADO] Lucía Salgado Castro",
+      "semester": 1,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "si",
+      "work_hours_weekly": 20,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-052",
+      "full_name": "[SIMULADO] Emiliano Salgado Salgado",
+      "semester": 1,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-053",
+      "full_name": "[SIMULADO] Renata Salgado Campos",
+      "semester": 1,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "si",
+      "work_hours_weekly": 30,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-054",
+      "full_name": "[SIMULADO] Pablo Salgado Ortega",
+      "semester": 1,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-055",
+      "full_name": "[SIMULADO] Elena Salgado Fuentes",
+      "semester": 1,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "si",
+      "work_hours_weekly": 40,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-056",
+      "full_name": "[SIMULADO] Javier Salgado Serrano",
+      "semester": 1,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-057",
+      "full_name": "[SIMULADO] Paula Salgado Soto",
+      "semester": 1,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "si",
+      "work_hours_weekly": 10,
+      "status": "activo",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-058",
+      "full_name": "[SIMULADO] Gabriel Salgado Ríos",
+      "semester": 1,
+      "career_code": "SIMISI-IIA",
+      "program": "[SIM] Ingeniería en Inteligencia Artificial",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "baja_temporal",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-059",
+      "full_name": "[SIMULADO] Natalia Salgado Molina",
+      "semester": 1,
+      "career_code": "SIMISI-ISC",
+      "program": "[SIM] Ingeniería en Sistemas Computacionales",
+      "employed": "si",
+      "work_hours_weekly": 20,
+      "status": "baja_temporal",
+      "tutor_email": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-060",
+      "full_name": "[SIMULADO] Iván Salgado Flores",
+      "semester": 1,
+      "career_code": "SIMISI-LCD",
+      "program": "[SIM] Licenciatura en Ciencia de Datos",
+      "employed": "no",
+      "work_hours_weekly": 0,
+      "status": "baja_temporal",
+      "tutor_email": ""
+    }
+  ],
+  "enrollments": [
+    {
+      "enrollment_number": "SIM-ISI-20261203-001",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 0.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-001",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-001",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-001",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-001",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-001",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-001",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-001",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-002",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-002",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-002",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-002",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-002",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-002",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-002",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-002",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-003",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-003",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-003",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-003",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-003",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-003",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-003",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-003",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-004",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-004",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-004",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-004",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-004",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-004",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-004",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-004",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-005",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-005",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-005",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-005",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-005",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-005",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-005",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-005",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-006",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-006",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-006",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-006",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-006",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-006",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-006",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-006",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-007",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-007",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-007",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-007",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-007",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-007",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-007",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-007",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-008",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-008",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-008",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-008",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-008",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-008",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-008",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-008",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-009",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-009",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-009",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-009",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-009",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-009",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-009",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-009",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-010",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-010",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-010",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-010",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-010",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-010",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-010",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-010",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-011",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-011",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-011",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-011",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-011",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-011",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-011",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-011",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-012",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-012",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-012",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-012",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-012",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-012",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-012",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-012",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-013",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-013",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-013",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-013",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-013",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-013",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-013",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-013",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-014",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-014",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-014",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-014",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-014",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-014",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-014",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-014",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-015",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 4.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-015",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-015",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-015",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-015",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-015",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 3.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-015",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-015",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 5.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-016",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-016",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-016",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-016",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-016",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-016",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-016",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-016",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-017",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-017",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-017",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-017",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-017",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-017",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-017",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-017",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-018",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-018",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-018",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-018",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-018",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-018",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-018",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-018",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-019",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-019",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-019",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-019",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-019",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-019",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-019",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-019",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-020",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-020",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-020",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-020",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-020",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-020",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-020",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-020",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-021",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 5.9
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-021",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-021",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-021",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-021",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-021",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-021",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-021",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-022",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-022",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-022",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-022",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-022",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-022",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-022",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-022",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-023",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 5.9
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-023",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-023",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-023",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-023",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-023",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-023",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-023",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-024",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-024",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-024",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-024",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-024",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-024",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-024",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-024",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-025",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-025",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-025",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-025",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-025",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-025",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-025",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-025",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-026",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 5.9
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-026",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-026",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-026",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-026",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-026",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-026",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-026",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-027",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-027",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-027",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-027",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-027",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-027",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-027",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-027",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-028",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 4.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-028",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-028",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-028",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-028",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-028",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-028",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-028",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-029",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 5.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-029",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-029",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-029",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-029",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-029",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-029",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-029",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-030",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 5.9
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-030",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-030",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-030",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-030",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-030",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-030",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-030",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-031",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-031",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-031",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-031",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-031",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-031",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-031",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-031",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-032",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-032",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-032",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-032",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 9.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-032",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-032",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-032",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-032",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-033",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-033",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 9.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-033",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-033",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-033",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-033",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-033",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-033",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-034",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-034",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-034",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-034",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-034",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 9.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-034",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-034",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-034",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-035",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-035",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-035",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-035",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 9.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-035",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 9.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-035",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-035",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-035",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-036",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-036",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-036",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-036",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-036",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-036",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-036",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-036",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-037",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-037",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-037",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-037",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-037",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-037",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-037",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-037",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-038",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-038",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-038",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-038",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 9.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-038",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-038",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-038",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-038",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 9.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-039",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-039",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-039",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-039",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-039",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-039",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-039",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-039",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-040",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-040",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-040",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-040",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-040",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-040",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-040",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-040",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-041",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-041",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-041",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-041",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-041",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 9.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-041",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 9.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-041",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-041",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-042",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-042",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-042",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-042",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-042",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-042",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-042",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-042",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-043",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-043",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-043",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-043",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-043",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-043",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-043",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-043",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-044",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-044",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-1",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-044",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-044",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-044",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": 8.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-044",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-044",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-044",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-045",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-1",
+      "grade": 10.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-045",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-1",
+      "grade": 8.5
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-045",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-1",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-045",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-1",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-045",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": 7.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-045",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": 6.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-045",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-045",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": 9.0
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-046",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-046",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-046",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-046",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-047",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-047",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-047",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-047",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-048",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-048",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-048",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-048",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-049",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-049",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-049",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-049",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-050",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-050",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-050",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-050",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-051",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-051",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-051",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-051",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-052",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-052",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-052",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-052",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-053",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-053",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-053",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-053",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-054",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-054",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-054",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-054",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-055",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-055",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-055",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-055",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-056",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-056",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-056",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-056",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-057",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-057",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-057",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-057",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-058",
+      "subject_code": "SIMISI-M01",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-058",
+      "subject_code": "SIMISI-M02",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-058",
+      "subject_code": "SIMISI-M03",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-058",
+      "subject_code": "SIMISI-M04",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-059",
+      "subject_code": "SIMISI-M05",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-059",
+      "subject_code": "SIMISI-M06",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-059",
+      "subject_code": "SIMISI-M07",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-059",
+      "subject_code": "SIMISI-M08",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-060",
+      "subject_code": "SIMISI-M09",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-060",
+      "subject_code": "SIMISI-M10",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-060",
+      "subject_code": "SIMISI-M11",
+      "term": "SIM-2026-2",
+      "grade": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-060",
+      "subject_code": "SIMISI-M12",
+      "term": "SIM-2026-2",
+      "grade": ""
+    }
+  ],
+  "expected_alerts": [
+    {
+      "enrollment_number": "SIM-ISI-20261203-001",
+      "full_name": "[SIMULADO] Ana Robles Cortés",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 3.71,
+      "failed_subjects": 6,
+      "evaluated_subjects": 7,
+      "pending_subjects": 1,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-002",
+      "full_name": "[SIMULADO] Luis Robles Acosta",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.69,
+      "failed_subjects": 7,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-003",
+      "full_name": "[SIMULADO] Mariana Robles Herrera",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.88,
+      "failed_subjects": 7,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-004",
+      "full_name": "[SIMULADO] Diego Robles Vega",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.79,
+      "failed_subjects": 6,
+      "evaluated_subjects": 7,
+      "pending_subjects": 1,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-005",
+      "full_name": "[SIMULADO] Valeria Robles Pineda",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.94,
+      "failed_subjects": 7,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R1;RA_01_R2;RA_01_R3"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-006",
+      "full_name": "[SIMULADO] Mateo Robles Robles",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.5,
+      "failed_subjects": 7,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-007",
+      "full_name": "[SIMULADO] Sofía Robles Navarro",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.71,
+      "failed_subjects": 6,
+      "evaluated_subjects": 7,
+      "pending_subjects": 1,
+      "reasons": "RA_01_R1;RA_01_R2;RA_01_R3"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-008",
+      "full_name": "[SIMULADO] Daniel Robles Delgado",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.62,
+      "failed_subjects": 7,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-009",
+      "full_name": "[SIMULADO] Camila Robles Méndez",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.31,
+      "failed_subjects": 7,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-010",
+      "full_name": "[SIMULADO] Andrés Robles Luna",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.93,
+      "failed_subjects": 6,
+      "evaluated_subjects": 7,
+      "pending_subjects": 1,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-011",
+      "full_name": "[SIMULADO] Lucía Robles Castro",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.56,
+      "failed_subjects": 7,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-012",
+      "full_name": "[SIMULADO] Emiliano Robles Salgado",
+      "status": "activo",
+      "expected_alert": "alta",
+      "average": 4.5,
+      "failed_subjects": 7,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-013",
+      "full_name": "[SIMULADO] Renata Robles Campos",
+      "status": "baja_temporal",
+      "expected_alert": "alta",
+      "average": 4.64,
+      "failed_subjects": 6,
+      "evaluated_subjects": 7,
+      "pending_subjects": 1,
+      "reasons": "RA_01_R1;RA_01_R2;RA_01_R3"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-014",
+      "full_name": "[SIMULADO] Pablo Robles Ortega",
+      "status": "baja_temporal",
+      "expected_alert": "alta",
+      "average": 5.0,
+      "failed_subjects": 7,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R1;RA_01_R2"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-015",
+      "full_name": "[SIMULADO] Elena Robles Fuentes",
+      "status": "baja_temporal",
+      "expected_alert": "alta",
+      "average": 5.0,
+      "failed_subjects": 7,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R1;RA_01_R2;RA_01_R3"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-016",
+      "full_name": "[SIMULADO] Javier Robles Serrano",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 6.94,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-017",
+      "full_name": "[SIMULADO] Paula Robles Soto",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 7.75,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-018",
+      "full_name": "[SIMULADO] Gabriel Robles Ríos",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 7.12,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-019",
+      "full_name": "[SIMULADO] Natalia Robles Molina",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 8.19,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-020",
+      "full_name": "[SIMULADO] Iván Robles Flores",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 7.19,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-021",
+      "full_name": "[SIMULADO] Ana Méndez Cortés",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 7.86,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R3"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-022",
+      "full_name": "[SIMULADO] Luis Méndez Acosta",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 7.38,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-023",
+      "full_name": "[SIMULADO] Mariana Méndez Herrera",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 7.74,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R3"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-024",
+      "full_name": "[SIMULADO] Diego Méndez Vega",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 8.44,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-025",
+      "full_name": "[SIMULADO] Valeria Méndez Pineda",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 7.12,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-026",
+      "full_name": "[SIMULADO] Mateo Méndez Robles",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 7.67,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-027",
+      "full_name": "[SIMULADO] Sofía Méndez Navarro",
+      "status": "activo",
+      "expected_alert": "media",
+      "average": 8.12,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-028",
+      "full_name": "[SIMULADO] Daniel Méndez Delgado",
+      "status": "baja_definitiva",
+      "expected_alert": "media",
+      "average": 8.0,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-029",
+      "full_name": "[SIMULADO] Camila Méndez Méndez",
+      "status": "baja_definitiva",
+      "expected_alert": "media",
+      "average": 8.19,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": "RA_01_R3"
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-030",
+      "full_name": "[SIMULADO] Andrés Méndez Luna",
+      "status": "baja_definitiva",
+      "expected_alert": "media",
+      "average": 7.55,
+      "failed_subjects": 1,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-031",
+      "full_name": "[SIMULADO] Lucía Méndez Castro",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 7.79,
+      "failed_subjects": 0,
+      "evaluated_subjects": 7,
+      "pending_subjects": 1,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-032",
+      "full_name": "[SIMULADO] Emiliano Méndez Salgado",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 8.62,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-033",
+      "full_name": "[SIMULADO] Renata Méndez Campos",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 8.31,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-034",
+      "full_name": "[SIMULADO] Pablo Méndez Ortega",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 7.81,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-035",
+      "full_name": "[SIMULADO] Elena Méndez Fuentes",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 9.14,
+      "failed_subjects": 0,
+      "evaluated_subjects": 7,
+      "pending_subjects": 1,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-036",
+      "full_name": "[SIMULADO] Javier Méndez Serrano",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 8.56,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-037",
+      "full_name": "[SIMULADO] Paula Méndez Soto",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 8.38,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-038",
+      "full_name": "[SIMULADO] Gabriel Méndez Ríos",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 8.19,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-039",
+      "full_name": "[SIMULADO] Natalia Méndez Molina",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 7.29,
+      "failed_subjects": 0,
+      "evaluated_subjects": 7,
+      "pending_subjects": 1,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-040",
+      "full_name": "[SIMULADO] Iván Méndez Flores",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 8.5,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-041",
+      "full_name": "[SIMULADO] Ana Salgado Cortés",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 9.12,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-042",
+      "full_name": "[SIMULADO] Luis Salgado Acosta",
+      "status": "activo",
+      "expected_alert": "baja",
+      "average": 8.19,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-043",
+      "full_name": "[SIMULADO] Mariana Salgado Herrera",
+      "status": "egresado",
+      "expected_alert": "baja",
+      "average": 8.29,
+      "failed_subjects": 0,
+      "evaluated_subjects": 7,
+      "pending_subjects": 1,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-044",
+      "full_name": "[SIMULADO] Diego Salgado Vega",
+      "status": "egresado",
+      "expected_alert": "baja",
+      "average": 7.69,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-045",
+      "full_name": "[SIMULADO] Valeria Salgado Pineda",
+      "status": "egresado",
+      "expected_alert": "baja",
+      "average": 7.81,
+      "failed_subjects": 0,
+      "evaluated_subjects": 8,
+      "pending_subjects": 0,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-046",
+      "full_name": "[SIMULADO] Mateo Salgado Robles",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-047",
+      "full_name": "[SIMULADO] Sofía Salgado Navarro",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-048",
+      "full_name": "[SIMULADO] Daniel Salgado Delgado",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-049",
+      "full_name": "[SIMULADO] Camila Salgado Méndez",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-050",
+      "full_name": "[SIMULADO] Andrés Salgado Luna",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-051",
+      "full_name": "[SIMULADO] Lucía Salgado Castro",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-052",
+      "full_name": "[SIMULADO] Emiliano Salgado Salgado",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-053",
+      "full_name": "[SIMULADO] Renata Salgado Campos",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-054",
+      "full_name": "[SIMULADO] Pablo Salgado Ortega",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-055",
+      "full_name": "[SIMULADO] Elena Salgado Fuentes",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-056",
+      "full_name": "[SIMULADO] Javier Salgado Serrano",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-057",
+      "full_name": "[SIMULADO] Paula Salgado Soto",
+      "status": "activo",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-058",
+      "full_name": "[SIMULADO] Gabriel Salgado Ríos",
+      "status": "baja_temporal",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-059",
+      "full_name": "[SIMULADO] Natalia Salgado Molina",
+      "status": "baja_temporal",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    },
+    {
+      "enrollment_number": "SIM-ISI-20261203-060",
+      "full_name": "[SIMULADO] Iván Salgado Flores",
+      "status": "baja_temporal",
+      "expected_alert": "sin_datos",
+      "average": "",
+      "failed_subjects": 0,
+      "evaluated_subjects": 0,
+      "pending_subjects": 4,
+      "reasons": ""
+    }
+  ]
+}
