@@ -1,0 +1,89 @@
+{
+  "status": "OK",
+  "checks_passed": 16,
+  "checks": [
+    {
+      "test": "Respaldo SQLite: conserva los conteos de las nueve tablas",
+      "result": "OK"
+    },
+    {
+      "test": "Exportador: lectura sin alterar sipde.db y salida sin hashes ni contraseñas",
+      "result": "OK"
+    },
+    {
+      "test": "PostgreSQL 16.2: creación de esquema y carga completa, con un evento adicional de migración",
+      "result": "OK"
+    },
+    {
+      "test": "Comparación de todos los valores: IDs, usuarios, roles, tutores, notas, fechas, seguimientos, predicciones y bitácora",
+      "result": "OK"
+    },
+    {
+      "test": "Los hashes conservados verifican la contraseña original mediante verify_password del backend",
+      "result": "OK"
+    },
+    {
+      "test": "Las 60 asignaciones de tutor del fixture se mantienen tras convertir SQLite a PostgreSQL",
+      "result": "OK"
+    },
+    {
+      "test": "Se distingue JSON null de SQL NULL; se preserva el contenido JSON anidado",
+      "result": "OK"
+    },
+    {
+      "test": "Las nueve secuencias permiten continuar insertando sin colisión de IDs",
+      "result": "OK"
+    },
+    {
+      "test": "El SQL de verificación se ejecuta sin errores",
+      "result": "OK"
+    },
+    {
+      "test": "Repetición sobre destino ocupado: rechazo sin sobrescribir ni duplicar expedientes",
+      "result": "OK"
+    },
+    {
+      "test": "Fallo posterior a la carga: rollback de filas y de los reinicios de secuencia",
+      "result": "OK"
+    },
+    {
+      "test": "Esquema destino incompatible: rechazo sin cargar usuarios",
+      "result": "OK"
+    },
+    {
+      "test": "Se conserva la revisión inicial de migraciones compatible con el backend",
+      "result": "OK"
+    },
+    {
+      "test": "Importador: valida servicio Neon, SSL, conexión directa y credenciales sin asteriscos",
+      "result": "OK"
+    },
+    {
+      "test": "Archivo SQLite inexistente: rechazo sin crear una base vacía",
+      "result": "OK"
+    },
+    {
+      "test": "Comandos PowerShell generados con rutas concretas y sin credenciales; terminal sin entrada oculta rechazada antes de conectar",
+      "result": "OK"
+    }
+  ],
+  "tested_source": "SQLite con datos ficticios de QA; no es la base de Nancy.",
+  "tested_destination": "PostgreSQL 16.2 real, modo monousuario sin sockets.",
+  "fixture_counts": {
+    "careers": 3,
+    "periods": 2,
+    "subjects": 12,
+    "users": 5,
+    "audit_logs": 5,
+    "students": 60,
+    "enrollments": 420,
+    "followups": 1,
+    "prediction_logs": 1
+  },
+  "fixture_tutors": 3,
+  "fixture_assignments": 60,
+  "limits": [
+    "No se ha conectado a Neon ni a Azure.",
+    "La conexión de red del importador requiere comprobarse en el equipo del usuario."
+  ]
+}

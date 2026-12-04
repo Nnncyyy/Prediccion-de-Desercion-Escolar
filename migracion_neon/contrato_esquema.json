@@ -1,0 +1,571 @@
+{
+  "version": "1.0",
+  "source_commit": "09a382f2302c072c5f3b1768e23c78e204381e8f",
+  "alembic_revision": "0001_esquema_inicial",
+  "tables": [
+    {
+      "name": "careers",
+      "columns": [
+        {
+          "name": "id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "code",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 30
+        },
+        {
+          "name": "name",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 100
+        },
+        {
+          "name": "active",
+          "kind": "boolean",
+          "udt": "bool",
+          "nullable": false
+        }
+      ],
+      "unique": [
+        [
+          "code"
+        ],
+        [
+          "name"
+        ]
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "periods",
+      "columns": [
+        {
+          "name": "id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "code",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 30
+        },
+        {
+          "name": "name",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 120
+        },
+        {
+          "name": "start_date",
+          "kind": "date",
+          "udt": "date",
+          "nullable": true
+        },
+        {
+          "name": "end_date",
+          "kind": "date",
+          "udt": "date",
+          "nullable": true
+        },
+        {
+          "name": "active",
+          "kind": "boolean",
+          "udt": "bool",
+          "nullable": false
+        }
+      ],
+      "unique": [
+        [
+          "code"
+        ]
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "subjects",
+      "columns": [
+        {
+          "name": "id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "code",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 25
+        },
+        {
+          "name": "name",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 120
+        },
+        {
+          "name": "credits",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "active",
+          "kind": "boolean",
+          "udt": "bool",
+          "nullable": false
+        }
+      ],
+      "unique": [
+        [
+          "code"
+        ]
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "users",
+      "columns": [
+        {
+          "name": "id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 160
+        },
+        {
+          "name": "password_hash",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 300
+        },
+        {
+          "name": "full_name",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 160
+        },
+        {
+          "name": "role",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 24
+        },
+        {
+          "name": "active",
+          "kind": "boolean",
+          "udt": "bool",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "kind": "datetime",
+          "udt": "timestamptz",
+          "nullable": false
+        }
+      ],
+      "unique": [
+        [
+          "email"
+        ]
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "audit_logs",
+      "columns": [
+        {
+          "name": "id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": true
+        },
+        {
+          "name": "action",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 20
+        },
+        {
+          "name": "entity",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 40
+        },
+        {
+          "name": "entity_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "detail",
+          "kind": "json",
+          "udt": "json",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "kind": "datetime",
+          "udt": "timestamptz",
+          "nullable": false
+        }
+      ],
+      "unique": [],
+      "foreign_keys": [
+        {
+          "column": "user_id",
+          "table": "users",
+          "target": "id"
+        }
+      ]
+    },
+    {
+      "name": "students",
+      "columns": [
+        {
+          "name": "id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "enrollment_number",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 40
+        },
+        {
+          "name": "full_name",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 160
+        },
+        {
+          "name": "program",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 100
+        },
+        {
+          "name": "career_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": true
+        },
+        {
+          "name": "tutor_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": true
+        },
+        {
+          "name": "semester",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "employed",
+          "kind": "boolean",
+          "udt": "bool",
+          "nullable": false
+        },
+        {
+          "name": "work_hours_weekly",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "active",
+          "kind": "boolean",
+          "udt": "bool",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 24
+        },
+        {
+          "name": "created_at",
+          "kind": "datetime",
+          "udt": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "kind": "datetime",
+          "udt": "timestamptz",
+          "nullable": false
+        }
+      ],
+      "unique": [
+        [
+          "enrollment_number"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "column": "career_id",
+          "table": "careers",
+          "target": "id"
+        },
+        {
+          "column": "tutor_id",
+          "table": "users",
+          "target": "id"
+        }
+      ]
+    },
+    {
+      "name": "enrollments",
+      "columns": [
+        {
+          "name": "id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "subject_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "term",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 30
+        },
+        {
+          "name": "period_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": true
+        },
+        {
+          "name": "grade",
+          "kind": "float",
+          "udt": "float8",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "kind": "datetime",
+          "udt": "timestamptz",
+          "nullable": false
+        }
+      ],
+      "unique": [
+        [
+          "student_id",
+          "subject_id",
+          "term"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "column": "student_id",
+          "table": "students",
+          "target": "id"
+        },
+        {
+          "column": "subject_id",
+          "table": "subjects",
+          "target": "id"
+        },
+        {
+          "column": "period_id",
+          "table": "periods",
+          "target": "id"
+        }
+      ]
+    },
+    {
+      "name": "followups",
+      "columns": [
+        {
+          "name": "id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "tutor_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "date",
+          "kind": "date",
+          "udt": "date",
+          "nullable": false
+        },
+        {
+          "name": "note",
+          "kind": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "agreement",
+          "kind": "text",
+          "udt": "text",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "kind": "datetime",
+          "udt": "timestamptz",
+          "nullable": false
+        }
+      ],
+      "unique": [],
+      "foreign_keys": [
+        {
+          "column": "student_id",
+          "table": "students",
+          "target": "id"
+        },
+        {
+          "column": "tutor_id",
+          "table": "users",
+          "target": "id"
+        }
+      ]
+    },
+    {
+      "name": "prediction_logs",
+      "columns": [
+        {
+          "name": "id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "student_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "kind": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "model_version",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": true,
+          "max_length": 120
+        },
+        {
+          "name": "task",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": true,
+          "max_length": 80
+        },
+        {
+          "name": "predicted_class",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 80
+        },
+        {
+          "name": "probability_dropout",
+          "kind": "float",
+          "udt": "float8",
+          "nullable": false
+        },
+        {
+          "name": "risk_category",
+          "kind": "text",
+          "udt": "varchar",
+          "nullable": false,
+          "max_length": 12
+        },
+        {
+          "name": "features",
+          "kind": "json",
+          "udt": "json",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "kind": "datetime",
+          "udt": "timestamptz",
+          "nullable": false
+        }
+      ],
+      "unique": [],
+      "foreign_keys": [
+        {
+          "column": "student_id",
+          "table": "students",
+          "target": "id"
+        },
+        {
+          "column": "user_id",
+          "table": "users",
+          "target": "id"
+        }
+      ]
+    }
+  ]
+}

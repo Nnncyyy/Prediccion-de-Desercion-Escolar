@@ -1,0 +1,2 @@
+# Azure App Service: instalar el backend desde la raíz del repositorio.
+-r backend/scripts/requirements-instalacion.txt
