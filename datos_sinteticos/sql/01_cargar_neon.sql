@@ -1,0 +1,622 @@
+-- SIPDE-SIM-20261203-v1 | datos ficticios | esquema 09a382f
+-- Ejecutar el archivo completo en la base del backend. Las migraciones deben existir.
+-- El lote es aditivo y transaccional; se cancela ante conflictos de contenido.
+BEGIN;
+SET LOCAL search_path TO public, pg_temp;
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '120s';
+SELECT pg_advisory_xact_lock(hashtext('SIPDE-SIM-20261203-v1'));
+DO $preflight$
+DECLARE missing text;
+BEGIN
+  SELECT string_agg(name, ', ') INTO missing FROM unnest(ARRAY['public.careers','public.periods','public.subjects','public.students','public.enrollments','public.audit_logs']) AS t(name)
+  WHERE to_regclass(name) IS NULL;
+  IF missing IS NOT NULL THEN
+    RAISE EXCEPTION 'Faltan tablas: %. Carlos debe ejecutar alembic upgrade head primero.', missing;
+  END IF;
+END $preflight$;
+CREATE TEMP TABLE sim_careers (code text PRIMARY KEY, name text NOT NULL UNIQUE, active boolean NOT NULL) ON COMMIT DROP;
+CREATE TEMP TABLE sim_periods (code text PRIMARY KEY, name text NOT NULL, start_date date, end_date date, active boolean NOT NULL) ON COMMIT DROP;
+CREATE TEMP TABLE sim_subjects (code text PRIMARY KEY, name text NOT NULL, credits integer NOT NULL, active boolean NOT NULL) ON COMMIT DROP;
+INSERT INTO sim_careers (code, name, active) VALUES
+  ('SIMISI-IIA', '[SIM] Ingeniería en Inteligencia Artificial', TRUE),
+  ('SIMISI-ISC', '[SIM] Ingeniería en Sistemas Computacionales', TRUE),
+  ('SIMISI-LCD', '[SIM] Licenciatura en Ciencia de Datos', TRUE);
+INSERT INTO sim_periods (code, name, start_date, end_date, active) VALUES
+  ('SIM-2026-1', '[SIM] Periodo de práctica 2026-1', '2026-01-19', '2026-06-30', TRUE),
+  ('SIM-2026-2', '[SIM] Periodo de práctica 2026-2', '2026-07-27', '2026-12-18', TRUE);
+INSERT INTO sim_subjects (code, name, credits, active) VALUES
+  ('SIMISI-M01', '[SIM] Fundamentos de programación', 6, TRUE),
+  ('SIMISI-M02', '[SIM] Matemáticas para cómputo', 6, TRUE),
+  ('SIMISI-M03', '[SIM] Lógica computacional', 4, TRUE),
+  ('SIMISI-M04', '[SIM] Comunicación técnica', 4, TRUE),
+  ('SIMISI-M05', '[SIM] Estructuras de datos', 6, TRUE),
+  ('SIMISI-M06', '[SIM] Probabilidad aplicada', 6, TRUE),
+  ('SIMISI-M07', '[SIM] Fundamentos de bases de datos', 4, TRUE),
+  ('SIMISI-M08', '[SIM] Modelado computacional', 4, TRUE),
+  ('SIMISI-M09', '[SIM] Introducción a IA', 6, TRUE),
+  ('SIMISI-M10', '[SIM] Análisis exploratorio', 6, TRUE),
+  ('SIMISI-M11', '[SIM] Redes y servicios', 4, TRUE),
+  ('SIMISI-M12', '[SIM] Proyecto de software', 4, TRUE);
+CREATE TEMP TABLE sim_students (
+  enrollment_number text PRIMARY KEY, full_name text NOT NULL, program text NOT NULL,
+  career_code text NOT NULL REFERENCES sim_careers(code), semester integer NOT NULL CHECK(semester BETWEEN 1 AND 20),
+  employed boolean NOT NULL, work_hours_weekly integer NOT NULL CHECK(work_hours_weekly BETWEEN 0 AND 100),
+  active boolean NOT NULL, status text NOT NULL CHECK(status IN ('activo','baja_temporal','baja_definitiva','egresado')),
+  CHECK(active=(status='activo')), CHECK(employed OR work_hours_weekly=0)
+) ON COMMIT DROP;
+CREATE TEMP TABLE sim_enrollments (
+  enrollment_number text NOT NULL REFERENCES sim_students(enrollment_number),
+  subject_code text NOT NULL REFERENCES sim_subjects(code), term text NOT NULL REFERENCES sim_periods(code),
+  grade double precision CHECK(grade BETWEEN 0 AND 10),
+  PRIMARY KEY(enrollment_number,subject_code,term)
+) ON COMMIT DROP;
+INSERT INTO sim_students (enrollment_number, full_name, program, career_code, semester, employed, work_hours_weekly, active, status) VALUES
+  ('SIM-ISI-20261203-001', '[SIMULADO] Ana Robles Cortés', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 2, TRUE, 10, TRUE, 'activo'),
+  ('SIM-ISI-20261203-002', '[SIMULADO] Luis Robles Acosta', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 3, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-003', '[SIMULADO] Mariana Robles Herrera', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 4, TRUE, 20, TRUE, 'activo'),
+  ('SIM-ISI-20261203-004', '[SIMULADO] Diego Robles Vega', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 5, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-005', '[SIMULADO] Valeria Robles Pineda', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 6, TRUE, 30, TRUE, 'activo'),
+  ('SIM-ISI-20261203-006', '[SIMULADO] Mateo Robles Robles', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 2, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-007', '[SIMULADO] Sofía Robles Navarro', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 3, TRUE, 40, TRUE, 'activo'),
+  ('SIM-ISI-20261203-008', '[SIMULADO] Daniel Robles Delgado', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 4, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-009', '[SIMULADO] Camila Robles Méndez', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 5, TRUE, 10, TRUE, 'activo'),
+  ('SIM-ISI-20261203-010', '[SIMULADO] Andrés Robles Luna', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 6, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-011', '[SIMULADO] Lucía Robles Castro', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 2, TRUE, 20, TRUE, 'activo'),
+  ('SIM-ISI-20261203-012', '[SIMULADO] Emiliano Robles Salgado', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 3, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-013', '[SIMULADO] Renata Robles Campos', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 4, TRUE, 30, FALSE, 'baja_temporal'),
+  ('SIM-ISI-20261203-014', '[SIMULADO] Pablo Robles Ortega', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 5, FALSE, 0, FALSE, 'baja_temporal'),
+  ('SIM-ISI-20261203-015', '[SIMULADO] Elena Robles Fuentes', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 6, TRUE, 40, FALSE, 'baja_temporal'),
+  ('SIM-ISI-20261203-016', '[SIMULADO] Javier Robles Serrano', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 2, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-017', '[SIMULADO] Paula Robles Soto', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 3, TRUE, 10, TRUE, 'activo'),
+  ('SIM-ISI-20261203-018', '[SIMULADO] Gabriel Robles Ríos', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 4, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-019', '[SIMULADO] Natalia Robles Molina', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 5, TRUE, 20, TRUE, 'activo'),
+  ('SIM-ISI-20261203-020', '[SIMULADO] Iván Robles Flores', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 6, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-021', '[SIMULADO] Ana Méndez Cortés', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 2, TRUE, 30, TRUE, 'activo'),
+  ('SIM-ISI-20261203-022', '[SIMULADO] Luis Méndez Acosta', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 3, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-023', '[SIMULADO] Mariana Méndez Herrera', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 4, TRUE, 40, TRUE, 'activo'),
+  ('SIM-ISI-20261203-024', '[SIMULADO] Diego Méndez Vega', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 5, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-025', '[SIMULADO] Valeria Méndez Pineda', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 6, TRUE, 10, TRUE, 'activo'),
+  ('SIM-ISI-20261203-026', '[SIMULADO] Mateo Méndez Robles', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 2, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-027', '[SIMULADO] Sofía Méndez Navarro', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 3, TRUE, 20, TRUE, 'activo'),
+  ('SIM-ISI-20261203-028', '[SIMULADO] Daniel Méndez Delgado', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 4, FALSE, 0, FALSE, 'baja_definitiva'),
+  ('SIM-ISI-20261203-029', '[SIMULADO] Camila Méndez Méndez', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 5, TRUE, 30, FALSE, 'baja_definitiva'),
+  ('SIM-ISI-20261203-030', '[SIMULADO] Andrés Méndez Luna', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 6, FALSE, 0, FALSE, 'baja_definitiva'),
+  ('SIM-ISI-20261203-031', '[SIMULADO] Lucía Méndez Castro', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 2, TRUE, 40, TRUE, 'activo'),
+  ('SIM-ISI-20261203-032', '[SIMULADO] Emiliano Méndez Salgado', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 3, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-033', '[SIMULADO] Renata Méndez Campos', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 4, TRUE, 10, TRUE, 'activo'),
+  ('SIM-ISI-20261203-034', '[SIMULADO] Pablo Méndez Ortega', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 5, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-035', '[SIMULADO] Elena Méndez Fuentes', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 6, TRUE, 20, TRUE, 'activo'),
+  ('SIM-ISI-20261203-036', '[SIMULADO] Javier Méndez Serrano', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 2, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-037', '[SIMULADO] Paula Méndez Soto', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 3, TRUE, 30, TRUE, 'activo'),
+  ('SIM-ISI-20261203-038', '[SIMULADO] Gabriel Méndez Ríos', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 4, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-039', '[SIMULADO] Natalia Méndez Molina', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 5, TRUE, 40, TRUE, 'activo'),
+  ('SIM-ISI-20261203-040', '[SIMULADO] Iván Méndez Flores', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 6, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-041', '[SIMULADO] Ana Salgado Cortés', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 2, TRUE, 10, TRUE, 'activo'),
+  ('SIM-ISI-20261203-042', '[SIMULADO] Luis Salgado Acosta', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 3, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-043', '[SIMULADO] Mariana Salgado Herrera', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 8, TRUE, 20, FALSE, 'egresado'),
+  ('SIM-ISI-20261203-044', '[SIMULADO] Diego Salgado Vega', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 8, FALSE, 0, FALSE, 'egresado'),
+  ('SIM-ISI-20261203-045', '[SIMULADO] Valeria Salgado Pineda', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 8, TRUE, 30, FALSE, 'egresado'),
+  ('SIM-ISI-20261203-046', '[SIMULADO] Mateo Salgado Robles', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 1, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-047', '[SIMULADO] Sofía Salgado Navarro', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 1, TRUE, 40, TRUE, 'activo'),
+  ('SIM-ISI-20261203-048', '[SIMULADO] Daniel Salgado Delgado', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 1, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-049', '[SIMULADO] Camila Salgado Méndez', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 1, TRUE, 10, TRUE, 'activo'),
+  ('SIM-ISI-20261203-050', '[SIMULADO] Andrés Salgado Luna', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 1, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-051', '[SIMULADO] Lucía Salgado Castro', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 1, TRUE, 20, TRUE, 'activo'),
+  ('SIM-ISI-20261203-052', '[SIMULADO] Emiliano Salgado Salgado', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 1, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-053', '[SIMULADO] Renata Salgado Campos', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 1, TRUE, 30, TRUE, 'activo'),
+  ('SIM-ISI-20261203-054', '[SIMULADO] Pablo Salgado Ortega', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 1, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-055', '[SIMULADO] Elena Salgado Fuentes', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 1, TRUE, 40, TRUE, 'activo'),
+  ('SIM-ISI-20261203-056', '[SIMULADO] Javier Salgado Serrano', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 1, FALSE, 0, TRUE, 'activo'),
+  ('SIM-ISI-20261203-057', '[SIMULADO] Paula Salgado Soto', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 1, TRUE, 10, TRUE, 'activo'),
+  ('SIM-ISI-20261203-058', '[SIMULADO] Gabriel Salgado Ríos', '[SIM] Ingeniería en Inteligencia Artificial', 'SIMISI-IIA', 1, FALSE, 0, FALSE, 'baja_temporal'),
+  ('SIM-ISI-20261203-059', '[SIMULADO] Natalia Salgado Molina', '[SIM] Ingeniería en Sistemas Computacionales', 'SIMISI-ISC', 1, TRUE, 20, FALSE, 'baja_temporal'),
+  ('SIM-ISI-20261203-060', '[SIMULADO] Iván Salgado Flores', '[SIM] Licenciatura en Ciencia de Datos', 'SIMISI-LCD', 1, FALSE, 0, FALSE, 'baja_temporal');
+INSERT INTO sim_enrollments (enrollment_number, subject_code, term, grade) VALUES
+  ('SIM-ISI-20261203-001', 'SIMISI-M01', 'SIM-2026-1', 0.0),
+  ('SIM-ISI-20261203-001', 'SIMISI-M02', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-001', 'SIMISI-M03', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-001', 'SIMISI-M04', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-001', 'SIMISI-M01', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-001', 'SIMISI-M02', 'SIM-2026-2', 4.5),
+  ('SIM-ISI-20261203-001', 'SIMISI-M03', 'SIM-2026-2', 3.5),
+  ('SIM-ISI-20261203-001', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-002', 'SIMISI-M05', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-002', 'SIMISI-M06', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-002', 'SIMISI-M07', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-002', 'SIMISI-M08', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-002', 'SIMISI-M05', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-002', 'SIMISI-M06', 'SIM-2026-2', 5.0),
+  ('SIM-ISI-20261203-002', 'SIMISI-M07', 'SIM-2026-2', 4.0),
+  ('SIM-ISI-20261203-002', 'SIMISI-M08', 'SIM-2026-2', 5.0),
+  ('SIM-ISI-20261203-003', 'SIMISI-M09', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-003', 'SIMISI-M10', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-003', 'SIMISI-M11', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-003', 'SIMISI-M12', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-003', 'SIMISI-M09', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-003', 'SIMISI-M10', 'SIM-2026-2', 5.0),
+  ('SIM-ISI-20261203-003', 'SIMISI-M11', 'SIM-2026-2', 5.5),
+  ('SIM-ISI-20261203-003', 'SIMISI-M12', 'SIM-2026-2', 4.0),
+  ('SIM-ISI-20261203-004', 'SIMISI-M01', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-004', 'SIMISI-M02', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-004', 'SIMISI-M03', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-004', 'SIMISI-M04', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-004', 'SIMISI-M01', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-004', 'SIMISI-M02', 'SIM-2026-2', 3.5),
+  ('SIM-ISI-20261203-004', 'SIMISI-M03', 'SIM-2026-2', 5.0),
+  ('SIM-ISI-20261203-004', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-005', 'SIMISI-M05', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-005', 'SIMISI-M06', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-005', 'SIMISI-M07', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-005', 'SIMISI-M08', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-005', 'SIMISI-M05', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-005', 'SIMISI-M06', 'SIM-2026-2', 5.5),
+  ('SIM-ISI-20261203-005', 'SIMISI-M07', 'SIM-2026-2', 4.5),
+  ('SIM-ISI-20261203-005', 'SIMISI-M08', 'SIM-2026-2', 4.5),
+  ('SIM-ISI-20261203-006', 'SIMISI-M09', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-006', 'SIMISI-M10', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-006', 'SIMISI-M11', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-006', 'SIMISI-M12', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-006', 'SIMISI-M09', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-006', 'SIMISI-M10', 'SIM-2026-2', 5.0),
+  ('SIM-ISI-20261203-006', 'SIMISI-M11', 'SIM-2026-2', 4.0),
+  ('SIM-ISI-20261203-006', 'SIMISI-M12', 'SIM-2026-2', 3.5),
+  ('SIM-ISI-20261203-007', 'SIMISI-M01', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-007', 'SIMISI-M02', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-007', 'SIMISI-M03', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-007', 'SIMISI-M04', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-007', 'SIMISI-M01', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-007', 'SIMISI-M02', 'SIM-2026-2', 4.5),
+  ('SIM-ISI-20261203-007', 'SIMISI-M03', 'SIM-2026-2', 4.5),
+  ('SIM-ISI-20261203-007', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-008', 'SIMISI-M05', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-008', 'SIMISI-M06', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-008', 'SIMISI-M07', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-008', 'SIMISI-M08', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-008', 'SIMISI-M05', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-008', 'SIMISI-M06', 'SIM-2026-2', 3.5),
+  ('SIM-ISI-20261203-008', 'SIMISI-M07', 'SIM-2026-2', 5.0),
+  ('SIM-ISI-20261203-008', 'SIMISI-M08', 'SIM-2026-2', 5.0),
+  ('SIM-ISI-20261203-009', 'SIMISI-M09', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-009', 'SIMISI-M10', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-009', 'SIMISI-M11', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-009', 'SIMISI-M12', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-009', 'SIMISI-M09', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-009', 'SIMISI-M10', 'SIM-2026-2', 5.0),
+  ('SIM-ISI-20261203-009', 'SIMISI-M11', 'SIM-2026-2', 5.0),
+  ('SIM-ISI-20261203-009', 'SIMISI-M12', 'SIM-2026-2', 4.0),
+  ('SIM-ISI-20261203-010', 'SIMISI-M01', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-010', 'SIMISI-M02', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-010', 'SIMISI-M03', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-010', 'SIMISI-M04', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-010', 'SIMISI-M01', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-010', 'SIMISI-M02', 'SIM-2026-2', 4.0),
+  ('SIM-ISI-20261203-010', 'SIMISI-M03', 'SIM-2026-2', 5.0),
+  ('SIM-ISI-20261203-010', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-011', 'SIMISI-M05', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-011', 'SIMISI-M06', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-011', 'SIMISI-M07', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-011', 'SIMISI-M08', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-011', 'SIMISI-M05', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-011', 'SIMISI-M06', 'SIM-2026-2', 5.5),
+  ('SIM-ISI-20261203-011', 'SIMISI-M07', 'SIM-2026-2', 4.0),
+  ('SIM-ISI-20261203-011', 'SIMISI-M08', 'SIM-2026-2', 4.0),
+  ('SIM-ISI-20261203-012', 'SIMISI-M09', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-012', 'SIMISI-M10', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-012', 'SIMISI-M11', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-012', 'SIMISI-M12', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-012', 'SIMISI-M09', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-012', 'SIMISI-M10', 'SIM-2026-2', 5.5),
+  ('SIM-ISI-20261203-012', 'SIMISI-M11', 'SIM-2026-2', 3.5),
+  ('SIM-ISI-20261203-012', 'SIMISI-M12', 'SIM-2026-2', 4.0),
+  ('SIM-ISI-20261203-013', 'SIMISI-M01', 'SIM-2026-1', 3.5),
+  ('SIM-ISI-20261203-013', 'SIMISI-M02', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-013', 'SIMISI-M03', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-013', 'SIMISI-M04', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-013', 'SIMISI-M01', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-013', 'SIMISI-M02', 'SIM-2026-2', 4.5),
+  ('SIM-ISI-20261203-013', 'SIMISI-M03', 'SIM-2026-2', 4.5),
+  ('SIM-ISI-20261203-013', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-014', 'SIMISI-M05', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-014', 'SIMISI-M06', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-014', 'SIMISI-M07', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-014', 'SIMISI-M08', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-014', 'SIMISI-M05', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-014', 'SIMISI-M06', 'SIM-2026-2', 4.5),
+  ('SIM-ISI-20261203-014', 'SIMISI-M07', 'SIM-2026-2', 4.0),
+  ('SIM-ISI-20261203-014', 'SIMISI-M08', 'SIM-2026-2', 4.5),
+  ('SIM-ISI-20261203-015', 'SIMISI-M09', 'SIM-2026-1', 4.5),
+  ('SIM-ISI-20261203-015', 'SIMISI-M10', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-015', 'SIMISI-M11', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-015', 'SIMISI-M12', 'SIM-2026-1', 5.5),
+  ('SIM-ISI-20261203-015', 'SIMISI-M09', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-015', 'SIMISI-M10', 'SIM-2026-2', 3.5),
+  ('SIM-ISI-20261203-015', 'SIMISI-M11', 'SIM-2026-2', 5.5),
+  ('SIM-ISI-20261203-015', 'SIMISI-M12', 'SIM-2026-2', 5.5),
+  ('SIM-ISI-20261203-016', 'SIMISI-M01', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-016', 'SIMISI-M02', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-016', 'SIMISI-M03', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-016', 'SIMISI-M04', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-016', 'SIMISI-M01', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-016', 'SIMISI-M02', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-016', 'SIMISI-M03', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-016', 'SIMISI-M04', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-017', 'SIMISI-M05', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-017', 'SIMISI-M06', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-017', 'SIMISI-M07', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-017', 'SIMISI-M08', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-017', 'SIMISI-M05', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-017', 'SIMISI-M06', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-017', 'SIMISI-M07', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-017', 'SIMISI-M08', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-018', 'SIMISI-M09', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-018', 'SIMISI-M10', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-018', 'SIMISI-M11', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-018', 'SIMISI-M12', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-018', 'SIMISI-M09', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-018', 'SIMISI-M10', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-018', 'SIMISI-M11', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-018', 'SIMISI-M12', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-019', 'SIMISI-M01', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-019', 'SIMISI-M02', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-019', 'SIMISI-M03', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-019', 'SIMISI-M04', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-019', 'SIMISI-M01', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-019', 'SIMISI-M02', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-019', 'SIMISI-M03', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-019', 'SIMISI-M04', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-020', 'SIMISI-M05', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-020', 'SIMISI-M06', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-020', 'SIMISI-M07', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-020', 'SIMISI-M08', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-020', 'SIMISI-M05', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-020', 'SIMISI-M06', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-020', 'SIMISI-M07', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-020', 'SIMISI-M08', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-021', 'SIMISI-M09', 'SIM-2026-1', 5.9),
+  ('SIM-ISI-20261203-021', 'SIMISI-M10', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-021', 'SIMISI-M11', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-021', 'SIMISI-M12', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-021', 'SIMISI-M09', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-021', 'SIMISI-M10', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-021', 'SIMISI-M11', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-021', 'SIMISI-M12', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-022', 'SIMISI-M01', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-022', 'SIMISI-M02', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-022', 'SIMISI-M03', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-022', 'SIMISI-M04', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-022', 'SIMISI-M01', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-022', 'SIMISI-M02', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-022', 'SIMISI-M03', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-022', 'SIMISI-M04', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-023', 'SIMISI-M05', 'SIM-2026-1', 5.9),
+  ('SIM-ISI-20261203-023', 'SIMISI-M06', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-023', 'SIMISI-M07', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-023', 'SIMISI-M08', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-023', 'SIMISI-M05', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-023', 'SIMISI-M06', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-023', 'SIMISI-M07', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-023', 'SIMISI-M08', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-024', 'SIMISI-M09', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-024', 'SIMISI-M10', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-024', 'SIMISI-M11', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-024', 'SIMISI-M12', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-024', 'SIMISI-M09', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-024', 'SIMISI-M10', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-024', 'SIMISI-M11', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-024', 'SIMISI-M12', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-025', 'SIMISI-M01', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-025', 'SIMISI-M02', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-025', 'SIMISI-M03', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-025', 'SIMISI-M04', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-025', 'SIMISI-M01', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-025', 'SIMISI-M02', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-025', 'SIMISI-M03', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-025', 'SIMISI-M04', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-026', 'SIMISI-M05', 'SIM-2026-1', 5.9),
+  ('SIM-ISI-20261203-026', 'SIMISI-M06', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-026', 'SIMISI-M07', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-026', 'SIMISI-M08', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-026', 'SIMISI-M05', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-026', 'SIMISI-M06', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-026', 'SIMISI-M07', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-026', 'SIMISI-M08', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-027', 'SIMISI-M09', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-027', 'SIMISI-M10', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-027', 'SIMISI-M11', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-027', 'SIMISI-M12', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-027', 'SIMISI-M09', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-027', 'SIMISI-M10', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-027', 'SIMISI-M11', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-027', 'SIMISI-M12', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-028', 'SIMISI-M01', 'SIM-2026-1', 4.0),
+  ('SIM-ISI-20261203-028', 'SIMISI-M02', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-028', 'SIMISI-M03', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-028', 'SIMISI-M04', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-028', 'SIMISI-M01', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-028', 'SIMISI-M02', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-028', 'SIMISI-M03', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-028', 'SIMISI-M04', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-029', 'SIMISI-M05', 'SIM-2026-1', 5.0),
+  ('SIM-ISI-20261203-029', 'SIMISI-M06', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-029', 'SIMISI-M07', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-029', 'SIMISI-M08', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-029', 'SIMISI-M05', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-029', 'SIMISI-M06', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-029', 'SIMISI-M07', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-029', 'SIMISI-M08', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-030', 'SIMISI-M09', 'SIM-2026-1', 5.9),
+  ('SIM-ISI-20261203-030', 'SIMISI-M10', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-030', 'SIMISI-M11', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-030', 'SIMISI-M12', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-030', 'SIMISI-M09', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-030', 'SIMISI-M10', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-030', 'SIMISI-M11', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-030', 'SIMISI-M12', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-031', 'SIMISI-M01', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-031', 'SIMISI-M02', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-031', 'SIMISI-M03', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-031', 'SIMISI-M04', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-031', 'SIMISI-M01', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-031', 'SIMISI-M02', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-031', 'SIMISI-M03', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-031', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-032', 'SIMISI-M05', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-032', 'SIMISI-M06', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-032', 'SIMISI-M07', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-032', 'SIMISI-M08', 'SIM-2026-1', 9.5),
+  ('SIM-ISI-20261203-032', 'SIMISI-M05', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-032', 'SIMISI-M06', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-032', 'SIMISI-M07', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-032', 'SIMISI-M08', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-033', 'SIMISI-M09', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-033', 'SIMISI-M10', 'SIM-2026-1', 9.5),
+  ('SIM-ISI-20261203-033', 'SIMISI-M11', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-033', 'SIMISI-M12', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-033', 'SIMISI-M09', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-033', 'SIMISI-M10', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-033', 'SIMISI-M11', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-033', 'SIMISI-M12', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-034', 'SIMISI-M01', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-034', 'SIMISI-M02', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-034', 'SIMISI-M03', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-034', 'SIMISI-M04', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-034', 'SIMISI-M01', 'SIM-2026-2', 9.5),
+  ('SIM-ISI-20261203-034', 'SIMISI-M02', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-034', 'SIMISI-M03', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-034', 'SIMISI-M04', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-035', 'SIMISI-M05', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-035', 'SIMISI-M06', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-035', 'SIMISI-M07', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-035', 'SIMISI-M08', 'SIM-2026-1', 9.5),
+  ('SIM-ISI-20261203-035', 'SIMISI-M05', 'SIM-2026-2', 9.5),
+  ('SIM-ISI-20261203-035', 'SIMISI-M06', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-035', 'SIMISI-M07', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-035', 'SIMISI-M08', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-036', 'SIMISI-M09', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-036', 'SIMISI-M10', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-036', 'SIMISI-M11', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-036', 'SIMISI-M12', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-036', 'SIMISI-M09', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-036', 'SIMISI-M10', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-036', 'SIMISI-M11', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-036', 'SIMISI-M12', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-037', 'SIMISI-M01', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-037', 'SIMISI-M02', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-037', 'SIMISI-M03', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-037', 'SIMISI-M04', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-037', 'SIMISI-M01', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-037', 'SIMISI-M02', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-037', 'SIMISI-M03', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-037', 'SIMISI-M04', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-038', 'SIMISI-M05', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-038', 'SIMISI-M06', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-038', 'SIMISI-M07', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-038', 'SIMISI-M08', 'SIM-2026-1', 9.5),
+  ('SIM-ISI-20261203-038', 'SIMISI-M05', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-038', 'SIMISI-M06', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-038', 'SIMISI-M07', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-038', 'SIMISI-M08', 'SIM-2026-2', 9.5),
+  ('SIM-ISI-20261203-039', 'SIMISI-M09', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-039', 'SIMISI-M10', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-039', 'SIMISI-M11', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-039', 'SIMISI-M12', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-039', 'SIMISI-M09', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-039', 'SIMISI-M10', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-039', 'SIMISI-M11', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-039', 'SIMISI-M12', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-040', 'SIMISI-M01', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-040', 'SIMISI-M02', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-040', 'SIMISI-M03', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-040', 'SIMISI-M04', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-040', 'SIMISI-M01', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-040', 'SIMISI-M02', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-040', 'SIMISI-M03', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-040', 'SIMISI-M04', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-041', 'SIMISI-M05', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-041', 'SIMISI-M06', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-041', 'SIMISI-M07', 'SIM-2026-1', 9.0),
+  ('SIM-ISI-20261203-041', 'SIMISI-M08', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-041', 'SIMISI-M05', 'SIM-2026-2', 9.5),
+  ('SIM-ISI-20261203-041', 'SIMISI-M06', 'SIM-2026-2', 9.5),
+  ('SIM-ISI-20261203-041', 'SIMISI-M07', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-041', 'SIMISI-M08', 'SIM-2026-2', 10.0),
+  ('SIM-ISI-20261203-042', 'SIMISI-M09', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-042', 'SIMISI-M10', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-042', 'SIMISI-M11', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-042', 'SIMISI-M12', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-042', 'SIMISI-M09', 'SIM-2026-2', 8.5),
+  ('SIM-ISI-20261203-042', 'SIMISI-M10', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-042', 'SIMISI-M11', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-042', 'SIMISI-M12', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-043', 'SIMISI-M01', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-043', 'SIMISI-M02', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-043', 'SIMISI-M03', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-043', 'SIMISI-M04', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-043', 'SIMISI-M01', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-043', 'SIMISI-M02', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-043', 'SIMISI-M03', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-043', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-044', 'SIMISI-M05', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-044', 'SIMISI-M06', 'SIM-2026-1', 8.0),
+  ('SIM-ISI-20261203-044', 'SIMISI-M07', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-044', 'SIMISI-M08', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-044', 'SIMISI-M05', 'SIM-2026-2', 8.0),
+  ('SIM-ISI-20261203-044', 'SIMISI-M06', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-044', 'SIMISI-M07', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-044', 'SIMISI-M08', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-045', 'SIMISI-M09', 'SIM-2026-1', 10.0),
+  ('SIM-ISI-20261203-045', 'SIMISI-M10', 'SIM-2026-1', 8.5),
+  ('SIM-ISI-20261203-045', 'SIMISI-M11', 'SIM-2026-1', 7.0),
+  ('SIM-ISI-20261203-045', 'SIMISI-M12', 'SIM-2026-1', 6.0),
+  ('SIM-ISI-20261203-045', 'SIMISI-M09', 'SIM-2026-2', 7.0),
+  ('SIM-ISI-20261203-045', 'SIMISI-M10', 'SIM-2026-2', 6.0),
+  ('SIM-ISI-20261203-045', 'SIMISI-M11', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-045', 'SIMISI-M12', 'SIM-2026-2', 9.0),
+  ('SIM-ISI-20261203-046', 'SIMISI-M01', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-046', 'SIMISI-M02', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-046', 'SIMISI-M03', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-046', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-047', 'SIMISI-M05', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-047', 'SIMISI-M06', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-047', 'SIMISI-M07', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-047', 'SIMISI-M08', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-048', 'SIMISI-M09', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-048', 'SIMISI-M10', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-048', 'SIMISI-M11', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-048', 'SIMISI-M12', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-049', 'SIMISI-M01', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-049', 'SIMISI-M02', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-049', 'SIMISI-M03', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-049', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-050', 'SIMISI-M05', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-050', 'SIMISI-M06', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-050', 'SIMISI-M07', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-050', 'SIMISI-M08', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-051', 'SIMISI-M09', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-051', 'SIMISI-M10', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-051', 'SIMISI-M11', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-051', 'SIMISI-M12', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-052', 'SIMISI-M01', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-052', 'SIMISI-M02', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-052', 'SIMISI-M03', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-052', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-053', 'SIMISI-M05', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-053', 'SIMISI-M06', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-053', 'SIMISI-M07', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-053', 'SIMISI-M08', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-054', 'SIMISI-M09', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-054', 'SIMISI-M10', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-054', 'SIMISI-M11', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-054', 'SIMISI-M12', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-055', 'SIMISI-M01', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-055', 'SIMISI-M02', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-055', 'SIMISI-M03', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-055', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-056', 'SIMISI-M05', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-056', 'SIMISI-M06', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-056', 'SIMISI-M07', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-056', 'SIMISI-M08', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-057', 'SIMISI-M09', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-057', 'SIMISI-M10', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-057', 'SIMISI-M11', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-057', 'SIMISI-M12', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-058', 'SIMISI-M01', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-058', 'SIMISI-M02', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-058', 'SIMISI-M03', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-058', 'SIMISI-M04', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-059', 'SIMISI-M05', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-059', 'SIMISI-M06', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-059', 'SIMISI-M07', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-059', 'SIMISI-M08', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-060', 'SIMISI-M09', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-060', 'SIMISI-M10', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-060', 'SIMISI-M11', 'SIM-2026-2', NULL),
+  ('SIM-ISI-20261203-060', 'SIMISI-M12', 'SIM-2026-2', NULL);
+
+DO $check$
+BEGIN
+  IF EXISTS (SELECT 1 FROM careers c JOIN sim_careers x USING(code)
+    WHERE (c.name,c.active) IS DISTINCT FROM (x.name,x.active))
+    OR EXISTS (SELECT 1 FROM careers c JOIN sim_careers x ON c.name=x.name WHERE c.code<>x.code)
+    THEN RAISE EXCEPTION 'Conflicto en carreras SIM. No se sobrescribió ningún registro.'; END IF;
+  IF EXISTS (SELECT 1 FROM periods p JOIN sim_periods x USING(code)
+    WHERE (p.name,p.start_date,p.end_date,p.active) IS DISTINCT FROM (x.name,x.start_date,x.end_date,x.active))
+    THEN RAISE EXCEPTION 'Conflicto en periodos SIM. No se sobrescribió ningún registro.'; END IF;
+  IF EXISTS (SELECT 1 FROM subjects s JOIN sim_subjects x USING(code)
+    WHERE (s.name,s.credits,s.active) IS DISTINCT FROM (x.name,x.credits,x.active))
+    THEN RAISE EXCEPTION 'Conflicto en materias SIM. No se sobrescribió ningún registro.'; END IF;
+END $check$;
+
+DO $conflicts$
+BEGIN
+  IF EXISTS (SELECT 1 FROM students s JOIN sim_students x USING(enrollment_number)
+    LEFT JOIN careers c ON c.id=s.career_id
+    WHERE (s.full_name,s.program,c.code,s.semester,s.employed,s.work_hours_weekly,s.active,s.status)
+      IS DISTINCT FROM (x.full_name,x.program,x.career_code,x.semester,x.employed,x.work_hours_weekly,x.active,x.status))
+    THEN RAISE EXCEPTION 'Hay una matrícula del lote con contenido diferente. Se cancela para preservar los datos.'; END IF;
+  IF EXISTS (SELECT 1 FROM enrollments e JOIN students s ON s.id=e.student_id
+    JOIN subjects m ON m.id=e.subject_id
+    JOIN sim_enrollments x ON x.enrollment_number=s.enrollment_number AND x.subject_code=m.code AND x.term=e.term
+    LEFT JOIN periods p ON p.id=e.period_id
+    WHERE e.grade IS DISTINCT FROM x.grade OR p.code IS DISTINCT FROM x.term)
+    THEN RAISE EXCEPTION 'Hay una inscripción SIM con contenido diferente. Se cancela para preservar los datos.'; END IF;
+END $conflicts$;
+
+INSERT INTO careers(code,name,active) SELECT code,name,active FROM sim_careers ON CONFLICT(code) DO NOTHING;
+INSERT INTO periods(code,name,start_date,end_date,active) SELECT code,name,start_date,end_date,active FROM sim_periods ON CONFLICT(code) DO NOTHING;
+INSERT INTO subjects(code,name,credits,active) SELECT code,name,credits,active FROM sim_subjects ON CONFLICT(code) DO NOTHING;
+
+INSERT INTO students(enrollment_number,full_name,program,career_id,tutor_id,semester,employed,work_hours_weekly,active,status,created_at,updated_at)
+SELECT x.enrollment_number,x.full_name,x.program,c.id,NULL,x.semester,x.employed,x.work_hours_weekly,x.active,x.status,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP
+FROM sim_students x JOIN careers c ON c.code=x.career_code
+ON CONFLICT(enrollment_number) DO NOTHING;
+INSERT INTO enrollments(student_id,subject_id,term,period_id,grade,updated_at)
+SELECT s.id,m.id,x.term,p.id,x.grade,CURRENT_TIMESTAMP FROM sim_enrollments x
+JOIN students s ON s.enrollment_number=x.enrollment_number JOIN subjects m ON m.code=x.subject_code
+JOIN periods p ON p.code=x.term ON CONFLICT(student_id,subject_id,term) DO NOTHING;
+
+DO $check$
+BEGIN
+  IF EXISTS (SELECT 1 FROM careers c JOIN sim_careers x USING(code)
+    WHERE (c.name,c.active) IS DISTINCT FROM (x.name,x.active))
+    OR EXISTS (SELECT 1 FROM careers c JOIN sim_careers x ON c.name=x.name WHERE c.code<>x.code)
+    THEN RAISE EXCEPTION 'Conflicto en carreras SIM. No se sobrescribió ningún registro.'; END IF;
+  IF EXISTS (SELECT 1 FROM periods p JOIN sim_periods x USING(code)
+    WHERE (p.name,p.start_date,p.end_date,p.active) IS DISTINCT FROM (x.name,x.start_date,x.end_date,x.active))
+    THEN RAISE EXCEPTION 'Conflicto en periodos SIM. No se sobrescribió ningún registro.'; END IF;
+  IF EXISTS (SELECT 1 FROM subjects s JOIN sim_subjects x USING(code)
+    WHERE (s.name,s.credits,s.active) IS DISTINCT FROM (x.name,x.credits,x.active))
+    THEN RAISE EXCEPTION 'Conflicto en materias SIM. No se sobrescribió ningún registro.'; END IF;
+END $check$;
+
+DO $conflicts$
+BEGIN
+  IF EXISTS (SELECT 1 FROM students s JOIN sim_students x USING(enrollment_number)
+    LEFT JOIN careers c ON c.id=s.career_id
+    WHERE (s.full_name,s.program,c.code,s.semester,s.employed,s.work_hours_weekly,s.active,s.status)
+      IS DISTINCT FROM (x.full_name,x.program,x.career_code,x.semester,x.employed,x.work_hours_weekly,x.active,x.status))
+    THEN RAISE EXCEPTION 'Hay una matrícula del lote con contenido diferente. Se cancela para preservar los datos.'; END IF;
+  IF EXISTS (SELECT 1 FROM enrollments e JOIN students s ON s.id=e.student_id
+    JOIN subjects m ON m.id=e.subject_id
+    JOIN sim_enrollments x ON x.enrollment_number=s.enrollment_number AND x.subject_code=m.code AND x.term=e.term
+    LEFT JOIN periods p ON p.id=e.period_id
+    WHERE e.grade IS DISTINCT FROM x.grade OR p.code IS DISTINCT FROM x.term)
+    THEN RAISE EXCEPTION 'Hay una inscripción SIM con contenido diferente. Se cancela para preservar los datos.'; END IF;
+END $conflicts$;
+
+DO $counts$
+BEGIN
+  IF (SELECT count(*) FROM students s JOIN sim_students x USING(enrollment_number))<>60
+  OR (SELECT count(*) FROM enrollments e JOIN students s ON s.id=e.student_id
+      JOIN subjects m ON m.id=e.subject_id JOIN sim_enrollments x ON x.enrollment_number=s.enrollment_number
+      AND x.subject_code=m.code AND x.term=e.term)<>420
+  THEN RAISE EXCEPTION 'La carga no coincide con el tamaño esperado. Se revierte el lote.'; END IF;
+END $counts$;
+
+INSERT INTO audit_logs(user_id,action,entity,entity_id,detail,created_at)
+SELECT NULL,'importar','datos_sinteticos',0,'{"batch_id": "SIPDE-SIM-20261203-v1", "phase": "completo", "synthetic": true, "actor": "SQL/current_user", "source_commit": "09a382f2302c072c5f3b1768e23c78e204381e8f", "counts": {"careers": 3, "periods": 2, "subjects": 12, "students": 60, "enrollments": 420}}'::jsonb || jsonb_build_object('db_role',current_user),CURRENT_TIMESTAMP
+WHERE NOT EXISTS (SELECT 1 FROM audit_logs WHERE entity='datos_sinteticos'
+  AND detail::jsonb->>'batch_id'='SIPDE-SIM-20261203-v1' AND detail::jsonb->>'phase'='completo');
+COMMIT;
+SELECT 'Lote sintético confirmado. Ejecuta 02_verificar_neon.sql.' AS resultado;

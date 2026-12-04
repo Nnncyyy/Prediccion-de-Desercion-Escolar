@@ -174,7 +174,7 @@ a {
   font-size: 13px;
 }
 .sidebar nav button:hover {
-  background: #112f3b;
+  background: #4aa2c5;
 }
 .sidebar nav button.active {
   color: white;
@@ -466,7 +466,7 @@ input::placeholder {
   background: #edf5f6;
 }
 .icon-button {
-  background: #1a3e44;
+  background: #daba1fc9;
   border: 0;
   color: #000000;
   display: inline-flex;

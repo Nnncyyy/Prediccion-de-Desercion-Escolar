@@ -1,0 +1,80 @@
+{
+  "result": "OK",
+  "source_commit": "09a382f2302c072c5f3b1768e23c78e204381e8f",
+  "synthetic": true,
+  "environment": "BD aislada SQLite y PostgreSQL 16.2 en modo monousuario; sin acceso a la BD de Nancy/Carlos.",
+  "checks": [
+    {
+      "test": "Validación Pydantic de 60 estudiantes y 420 inscripciones",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "60 alertas verificadas con academic_alert real del backend",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "CSV: vista previa sin filas persistidas y carga 60/420/60 con importador real",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "CSV inválido: nota 11 rechazada y reversión de todo el lote",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "Cargador local: vista previa de solo lectura, carga, repetición sin duplicados y preservación de otro expediente",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "Cargador local: conflicto preserva modificaciones y cancela la carga",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "Cargador local: un destino remoto se rechaza antes de consultar sus tablas",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "PostgreSQL 16.2: esquema Alembic real, carga SQL correcta y segunda ejecución sin duplicados",
+      "result": "OK",
+      "detail": {
+        "students": 61,
+        "enrollments": 420,
+        "audit": 1,
+        "predictions": 0
+      }
+    },
+    {
+      "test": "PostgreSQL: consultas de verificación y catálogos auxiliares sin errores SQL",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "PostgreSQL: 60 expedientes persistidos producen las alertas esperadas del backend",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "PostgreSQL: colisión de contenido cancela la transacción sin sobrescribir",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "PostgreSQL: fallo inducido después de insertar revierte estudiantes, inscripciones y bitácora",
+      "result": "OK",
+      "detail": null
+    },
+    {
+      "test": "PostgreSQL: restricción de nota 0–10 rechaza 11 sin cargar filas",
+      "result": "OK",
+      "detail": null
+    }
+  ],
+  "checks_passed": 13,
+  "local_or_neon_user_database_modified": false
+}
